@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="mis_report_ugb_profit_loss" model="mis.report">
+        <field name="name">Profit and Loss Statement under UGB (§ 231)</field>
+        <field
+            name="description"
+        >Profit and loss statement using the total cost method and period balances.</field>
+        <field name="style_id" ref="profit_loss_style_base" />
+        <field name="l10n_at_ugb_profit_loss" eval="True" />
+    </record>
+    <record id="ugb_guv_kpi_umsatz" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="0" />
+        <field name="name">umsatz</field>
+        <field name="description">1. Revenue</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record id="ugb_guv_kpi_umsatz_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_umsatz" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'umsatz')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_bestand" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="10" />
+        <field name="name">bestand</field>
+        <field
+            name="description"
+        >2. Changes in inventories of finished goods and work in progress, including unbilled services</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record id="ugb_guv_kpi_bestand_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_bestand" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'bestand')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_eigenleistungen" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="20" />
+        <field name="name">eigenleistungen</field>
+        <field name="description">3. Other own work capitalised</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_eigenleistungen_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_eigenleistungen" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'eigenleistungen')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_h4" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="30" />
+        <field name="name">h4</field>
+        <field name="description">4. Other operating income</field>
+        <field name="style_id" ref="profit_loss_style_heading" />
+    </record>
+    <record id="ugb_guv_kpi_h4_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_h4" />
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="ugb_guv_kpi_anlageertraege" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="40" />
+        <field name="name">anlageertraege</field>
+        <field
+            name="description"
+        >a) Gains on disposals and reversals of impairment of non-financial fixed assets</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_anlageertraege_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_anlageertraege" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'anlageertraege')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_rueckstellungsaufloesung" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="50" />
+        <field name="name">rueckstellungsaufloesung</field>
+        <field name="description">b) Income from release of provisions</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_rueckstellungsaufloesung_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_rueckstellungsaufloesung" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'rueckstellungsaufloesung')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_sonstige_ertraege_uebrige" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="60" />
+        <field name="name">sonstige_ertraege_uebrige</field>
+        <field name="description">c) Remaining other operating income</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_sonstige_ertraege_uebrige_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_sonstige_ertraege_uebrige" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'sonstige_ertraege_uebrige')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_sonstige_ertraege" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="70" />
+        <field name="name">sonstige_ertraege</field>
+        <field name="description">Total other operating income</field>
+        <field name="style_id" ref="profit_loss_style_subtotal" />
+    </record>
+    <record
+        id="ugb_guv_kpi_sonstige_ertraege_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_sonstige_ertraege" />
+        <field
+            name="name"
+        >anlageertraege + rueckstellungsaufloesung + sonstige_ertraege_uebrige</field>
+    </record>
+    <record id="ugb_guv_kpi_h5" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="80" />
+        <field name="name">h5</field>
+        <field
+            name="description"
+        >5. Cost of materials and other purchased production services</field>
+        <field name="style_id" ref="profit_loss_style_heading" />
+    </record>
+    <record id="ugb_guv_kpi_h5_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_h5" />
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="ugb_guv_kpi_material" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="90" />
+        <field name="name">material</field>
+        <field name="description">a) Cost of materials</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record id="ugb_guv_kpi_material_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_material" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'material')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_bezogene_leistungen" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="100" />
+        <field name="name">bezogene_leistungen</field>
+        <field name="description">b) Cost of purchased services</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_bezogene_leistungen_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_bezogene_leistungen" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'bezogene_leistungen')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_material_gesamt" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="110" />
+        <field name="name">material_gesamt</field>
+        <field name="description">Total materials and purchased services</field>
+        <field name="style_id" ref="profit_loss_style_subtotal" />
+    </record>
+    <record
+        id="ugb_guv_kpi_material_gesamt_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_material_gesamt" />
+        <field name="name">material + bezogene_leistungen</field>
+    </record>
+    <record id="ugb_guv_kpi_h6" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="120" />
+        <field name="name">h6</field>
+        <field name="description">6. Staff costs</field>
+        <field name="style_id" ref="profit_loss_style_heading" />
+    </record>
+    <record id="ugb_guv_kpi_h6_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_h6" />
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="ugb_guv_kpi_loehne_gehaelter" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="130" />
+        <field name="name">loehne_gehaelter</field>
+        <field name="description">a) Wages and salaries</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_loehne_gehaelter_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_loehne_gehaelter" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'loehne_gehaelter')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_sozialaufwand_uebrige" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="140" />
+        <field name="name">sozialaufwand_uebrige</field>
+        <field name="description">b) Social costs excluding pensions</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_sozialaufwand_uebrige_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_sozialaufwand_uebrige" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'sozialaufwand_uebrige')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_altersversorgung" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="150" />
+        <field name="name">altersversorgung</field>
+        <field name="description">Pension costs</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_altersversorgung_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_altersversorgung" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'altersversorgung')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_sozialaufwand" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="160" />
+        <field name="name">sozialaufwand</field>
+        <field name="description">Total social costs</field>
+        <field name="style_id" ref="profit_loss_style_subtotal" />
+    </record>
+    <record id="ugb_guv_kpi_sozialaufwand_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_sozialaufwand" />
+        <field name="name">sozialaufwand_uebrige + altersversorgung</field>
+    </record>
+    <record id="ugb_guv_kpi_personal" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="170" />
+        <field name="name">personal</field>
+        <field name="description">Total staff costs</field>
+        <field name="style_id" ref="profit_loss_style_subtotal" />
+    </record>
+    <record id="ugb_guv_kpi_personal_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_personal" />
+        <field name="name">loehne_gehaelter + sozialaufwand</field>
+    </record>
+    <record id="ugb_guv_kpi_h7" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="180" />
+        <field name="name">h7</field>
+        <field name="description">7. Depreciation, amortisation and impairment</field>
+        <field name="style_id" ref="profit_loss_style_heading" />
+    </record>
+    <record id="ugb_guv_kpi_h7_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_h7" />
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="ugb_guv_kpi_afa_anlage" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="190" />
+        <field name="name">afa_anlage</field>
+        <field
+            name="description"
+        >a) Depreciation and amortisation of tangible and intangible assets</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record id="ugb_guv_kpi_afa_anlage_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_afa_anlage" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'afa_anlage')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_afa_umlauf" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="200" />
+        <field name="name">afa_umlauf</field>
+        <field
+            name="description"
+        >b) Write-downs of current assets exceeding normal write-downs</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record id="ugb_guv_kpi_afa_umlauf_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_afa_umlauf" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'afa_umlauf')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_abschreibungen" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="210" />
+        <field name="name">abschreibungen</field>
+        <field
+            name="description"
+        >Total depreciation, amortisation and impairment</field>
+        <field name="style_id" ref="profit_loss_style_subtotal" />
+    </record>
+    <record
+        id="ugb_guv_kpi_abschreibungen_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_abschreibungen" />
+        <field name="name">afa_anlage + afa_umlauf</field>
+    </record>
+    <record id="ugb_guv_kpi_h8" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="220" />
+        <field name="name">h8</field>
+        <field name="description">8. Other operating expenses</field>
+        <field name="style_id" ref="profit_loss_style_heading" />
+    </record>
+    <record id="ugb_guv_kpi_h8_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_h8" />
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="ugb_guv_kpi_sonstige_aufwendungen_uebrige" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="230" />
+        <field name="name">sonstige_aufwendungen_uebrige</field>
+        <field name="description">Remaining other operating expenses</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_sonstige_aufwendungen_uebrige_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_sonstige_aufwendungen_uebrige" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'sonstige_aufwendungen_uebrige')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_betriebliche_steuern" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="240" />
+        <field name="name">betriebliche_steuern</field>
+        <field name="description">Operating taxes</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_betriebliche_steuern_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_betriebliche_steuern" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'betriebliche_steuern')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_sonstige_aufwendungen" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="250" />
+        <field name="name">sonstige_aufwendungen</field>
+        <field name="description">Total other operating expenses</field>
+        <field name="style_id" ref="profit_loss_style_subtotal" />
+    </record>
+    <record
+        id="ugb_guv_kpi_sonstige_aufwendungen_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_sonstige_aufwendungen" />
+        <field name="name">sonstige_aufwendungen_uebrige + betriebliche_steuern</field>
+    </record>
+    <record id="ugb_guv_kpi_betriebserfolg" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="260" />
+        <field name="name">betriebserfolg</field>
+        <field name="description">9. Operating result (subtotal of items 1 to 8)</field>
+        <field name="style_id" ref="profit_loss_style_total" />
+    </record>
+    <record
+        id="ugb_guv_kpi_betriebserfolg_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_betriebserfolg" />
+        <field
+            name="name"
+        >umsatz + bestand + eigenleistungen + sonstige_ertraege + material_gesamt + personal + abschreibungen + sonstige_aufwendungen</field>
+    </record>
+    <record id="ugb_guv_kpi_h10" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="270" />
+        <field name="name">h10</field>
+        <field name="description">10. Income from equity investments</field>
+        <field name="style_id" ref="profit_loss_style_heading" />
+    </record>
+    <record id="ugb_guv_kpi_h10_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_h10" />
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="ugb_guv_kpi_beteiligungsertraege_uebrige" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="280" />
+        <field name="name">beteiligungsertraege_uebrige</field>
+        <field name="description">Other income from equity investments</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_beteiligungsertraege_uebrige_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_beteiligungsertraege_uebrige" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'beteiligungsertraege_uebrige')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_beteiligungsertraege_verbundene" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="290" />
+        <field name="name">beteiligungsertraege_verbundene</field>
+        <field
+            name="description"
+        >Income from equity investments in affiliated companies</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_beteiligungsertraege_verbundene_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_beteiligungsertraege_verbundene" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'beteiligungsertraege_verbundene')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_beteiligungsertraege" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="300" />
+        <field name="name">beteiligungsertraege</field>
+        <field name="description">Total income from equity investments</field>
+        <field name="style_id" ref="profit_loss_style_subtotal" />
+    </record>
+    <record
+        id="ugb_guv_kpi_beteiligungsertraege_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_beteiligungsertraege" />
+        <field
+            name="name"
+        >beteiligungsertraege_uebrige + beteiligungsertraege_verbundene</field>
+    </record>
+    <record id="ugb_guv_kpi_h11" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="310" />
+        <field name="name">h11</field>
+        <field
+            name="description"
+        >11. Income from other securities and loans held as fixed financial assets</field>
+        <field name="style_id" ref="profit_loss_style_heading" />
+    </record>
+    <record id="ugb_guv_kpi_h11_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_h11" />
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="ugb_guv_kpi_wertpapierertraege_uebrige" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="320" />
+        <field name="name">wertpapierertraege_uebrige</field>
+        <field name="description">Other income from securities and loans</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_wertpapierertraege_uebrige_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_wertpapierertraege_uebrige" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'wertpapierertraege_uebrige')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_wertpapierertraege_verbundene" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="330" />
+        <field name="name">wertpapierertraege_verbundene</field>
+        <field
+            name="description"
+        >Income from securities and loans to affiliated companies</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_wertpapierertraege_verbundene_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_wertpapierertraege_verbundene" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'wertpapierertraege_verbundene')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_wertpapierertraege" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="340" />
+        <field name="name">wertpapierertraege</field>
+        <field name="description">Total income from securities and loans</field>
+        <field name="style_id" ref="profit_loss_style_subtotal" />
+    </record>
+    <record
+        id="ugb_guv_kpi_wertpapierertraege_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_wertpapierertraege" />
+        <field
+            name="name"
+        >wertpapierertraege_uebrige + wertpapierertraege_verbundene</field>
+    </record>
+    <record id="ugb_guv_kpi_h12" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="350" />
+        <field name="name">h12</field>
+        <field name="description">12. Other interest and similar income</field>
+        <field name="style_id" ref="profit_loss_style_heading" />
+    </record>
+    <record id="ugb_guv_kpi_h12_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_h12" />
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="ugb_guv_kpi_zinsertraege_uebrige" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="360" />
+        <field name="name">zinsertraege_uebrige</field>
+        <field name="description">Remaining interest and similar income</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_zinsertraege_uebrige_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_zinsertraege_uebrige" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'zinsertraege_uebrige')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_zinsertraege_verbundene" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="370" />
+        <field name="name">zinsertraege_verbundene</field>
+        <field
+            name="description"
+        >Interest and similar income from affiliated companies</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_zinsertraege_verbundene_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_zinsertraege_verbundene" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'zinsertraege_verbundene')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_zinsertraege" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="380" />
+        <field name="name">zinsertraege</field>
+        <field name="description">Total other interest and similar income</field>
+        <field name="style_id" ref="profit_loss_style_subtotal" />
+    </record>
+    <record id="ugb_guv_kpi_zinsertraege_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_zinsertraege" />
+        <field name="name">zinsertraege_uebrige + zinsertraege_verbundene</field>
+    </record>
+    <record id="ugb_guv_kpi_finanzabgang_zuschreibung" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="390" />
+        <field name="name">finanzabgang_zuschreibung</field>
+        <field
+            name="description"
+        >13. Gains on disposals and reversals of impairment of financial assets and current securities</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_finanzabgang_zuschreibung_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_finanzabgang_zuschreibung" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'finanzabgang_zuschreibung')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_h14" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="400" />
+        <field name="name">h14</field>
+        <field
+            name="description"
+        >14. Expenses from financial assets and current securities</field>
+        <field name="style_id" ref="profit_loss_style_heading" />
+    </record>
+    <record id="ugb_guv_kpi_h14_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_h14" />
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="ugb_guv_kpi_finanzaufwendungen_uebrige" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="410" />
+        <field name="name">finanzaufwendungen_uebrige</field>
+        <field
+            name="description"
+        >Other expenses from financial assets and securities</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_finanzaufwendungen_uebrige_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_finanzaufwendungen_uebrige" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'finanzaufwendungen_uebrige')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_finanzabschreibungen" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="420" />
+        <field name="name">finanzabschreibungen</field>
+        <field name="description">Write-downs of financial assets and securities</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_finanzabschreibungen_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_finanzabschreibungen" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'finanzabschreibungen')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_finanzaufwendungen_verbundene" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="430" />
+        <field name="name">finanzaufwendungen_verbundene</field>
+        <field name="description">Expenses from affiliated companies</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_finanzaufwendungen_verbundene_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_finanzaufwendungen_verbundene" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'finanzaufwendungen_verbundene')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_finanzaufwendungen" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="440" />
+        <field name="name">finanzaufwendungen</field>
+        <field
+            name="description"
+        >Total expenses from financial assets and securities</field>
+        <field name="style_id" ref="profit_loss_style_subtotal" />
+    </record>
+    <record
+        id="ugb_guv_kpi_finanzaufwendungen_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_finanzaufwendungen" />
+        <field
+            name="name"
+        >finanzaufwendungen_uebrige + finanzabschreibungen + finanzaufwendungen_verbundene</field>
+    </record>
+    <record id="ugb_guv_kpi_h15" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="450" />
+        <field name="name">h15</field>
+        <field name="description">15. Interest and similar expenses</field>
+        <field name="style_id" ref="profit_loss_style_heading" />
+    </record>
+    <record id="ugb_guv_kpi_h15_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_h15" />
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="ugb_guv_kpi_zinsaufwendungen_uebrige" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="460" />
+        <field name="name">zinsaufwendungen_uebrige</field>
+        <field name="description">Other interest and similar expenses</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_zinsaufwendungen_uebrige_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_zinsaufwendungen_uebrige" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'zinsaufwendungen_uebrige')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_zinsaufwendungen_verbundene" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="470" />
+        <field name="name">zinsaufwendungen_verbundene</field>
+        <field
+            name="description"
+        >Interest and similar expenses relating to affiliated companies</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_zinsaufwendungen_verbundene_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_zinsaufwendungen_verbundene" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'zinsaufwendungen_verbundene')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_zinsaufwendungen" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="480" />
+        <field name="name">zinsaufwendungen</field>
+        <field name="description">Total interest and similar expenses</field>
+        <field name="style_id" ref="profit_loss_style_subtotal" />
+    </record>
+    <record
+        id="ugb_guv_kpi_zinsaufwendungen_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_zinsaufwendungen" />
+        <field
+            name="name"
+        >zinsaufwendungen_uebrige + zinsaufwendungen_verbundene</field>
+    </record>
+    <record id="ugb_guv_kpi_finanzerfolg" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="490" />
+        <field name="name">finanzerfolg</field>
+        <field
+            name="description"
+        >16. Financial result (subtotal of items 10 to 15)</field>
+        <field name="style_id" ref="profit_loss_style_total" />
+    </record>
+    <record id="ugb_guv_kpi_finanzerfolg_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_finanzerfolg" />
+        <field
+            name="name"
+        >beteiligungsertraege + wertpapierertraege + zinsertraege + finanzabgang_zuschreibung + finanzaufwendungen + zinsaufwendungen</field>
+    </record>
+    <record id="ugb_guv_kpi_ergebnis_vor_steuern" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="500" />
+        <field name="name">ergebnis_vor_steuern</field>
+        <field name="description">17. Profit or loss before tax</field>
+        <field name="style_id" ref="profit_loss_style_total" />
+    </record>
+    <record
+        id="ugb_guv_kpi_ergebnis_vor_steuern_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_ergebnis_vor_steuern" />
+        <field name="name">betriebserfolg + finanzerfolg</field>
+    </record>
+    <record id="ugb_guv_kpi_ertragsteuern" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="510" />
+        <field name="name">ertragsteuern</field>
+        <field name="description">18. Taxes on income and profits</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record id="ugb_guv_kpi_ertragsteuern_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_ertragsteuern" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'ertragsteuern')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_ergebnis_nach_steuern" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="520" />
+        <field name="name">ergebnis_nach_steuern</field>
+        <field name="description">19. Profit or loss after tax</field>
+        <field name="style_id" ref="profit_loss_style_total" />
+    </record>
+    <record
+        id="ugb_guv_kpi_ergebnis_nach_steuern_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_ergebnis_nach_steuern" />
+        <field name="name">ergebnis_vor_steuern + ertragsteuern</field>
+    </record>
+    <record id="ugb_guv_kpi_sonstige_steuern" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="530" />
+        <field name="name">sonstige_steuern</field>
+        <field name="description">20. Other taxes outside items 1 to 19</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_sonstige_steuern_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_sonstige_steuern" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'sonstige_steuern')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_jahresueberschuss" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="540" />
+        <field name="name">jahresueberschuss</field>
+        <field name="description">21. Profit or loss for the financial year</field>
+        <field name="style_id" ref="profit_loss_style_total" />
+    </record>
+    <record
+        id="ugb_guv_kpi_jahresueberschuss_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_jahresueberschuss" />
+        <field name="name">ergebnis_nach_steuern + sonstige_steuern</field>
+    </record>
+    <record id="ugb_guv_kpi_aufloesung_kapitalruecklagen" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="550" />
+        <field name="name">aufloesung_kapitalruecklagen</field>
+        <field name="description">22. Release of capital reserves</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_aufloesung_kapitalruecklagen_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_aufloesung_kapitalruecklagen" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'aufloesung_kapitalruecklagen')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_aufloesung_gewinnruecklagen" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="560" />
+        <field name="name">aufloesung_gewinnruecklagen</field>
+        <field name="description">23. Release of retained earnings reserves</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_aufloesung_gewinnruecklagen_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_aufloesung_gewinnruecklagen" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'aufloesung_gewinnruecklagen')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_zuweisung_gewinnruecklagen" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="570" />
+        <field name="name">zuweisung_gewinnruecklagen</field>
+        <field name="description">24. Allocation to retained earnings reserves</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record
+        id="ugb_guv_kpi_zuweisung_gewinnruecklagen_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_guv_kpi_zuweisung_gewinnruecklagen" />
+        <field
+            name="name"
+        >-balp[('l10n_at_ugb_profit_loss_position', '=', 'zuweisung_gewinnruecklagen')][]</field>
+    </record>
+    <record id="ugb_guv_kpi_gewinnvortrag" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="575" />
+        <field name="name">gewinnvortrag</field>
+        <field name="description">Profit or loss carried forward</field>
+        <field name="style_id" ref="profit_loss_style_group" />
+    </record>
+    <record id="ugb_guv_kpi_gewinnvortrag_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_gewinnvortrag" />
+        <field
+            name="name"
+        >-bali[('l10n_at_ugb_balance_sheet_profit', '=', True)][] - balu[('l10n_at_ugb_balance_sheet_profit', '=', True)][] - balp[('l10n_at_ugb_balance_sheet_profit', '=', True), ('account_type', 'not in', ('income', 'income_other', 'expense', 'expense_direct_cost', 'expense_depreciation'))][] + balp[('account_type', '=', 'equity'), ('l10n_at_ugb_profit_loss_position', 'in', ('aufloesung_kapitalruecklagen', 'aufloesung_gewinnruecklagen', 'zuweisung_gewinnruecklagen'))][]</field>
+    </record>
+    <record id="ugb_guv_kpi_bilanzgewinn" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="576" />
+        <field name="name">bilanzgewinn</field>
+        <field name="description">Balance sheet profit or loss</field>
+        <field name="style_id" ref="profit_loss_style_total" />
+    </record>
+    <record id="ugb_guv_kpi_bilanzgewinn_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_bilanzgewinn" />
+        <field
+            name="name"
+        >jahresueberschuss + aufloesung_kapitalruecklagen + aufloesung_gewinnruecklagen + zuweisung_gewinnruecklagen + gewinnvortrag</field>
+    </record>
+    <record id="ugb_guv_kpi_kontrolle" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_profit_loss" />
+        <field name="sequence" eval="580" />
+        <field name="name">kontrolle</field>
+        <field
+            name="description"
+        >Profit and loss accounts outside the classification</field>
+        <field name="style_id" ref="profit_loss_style_check" />
+        <field name="auto_expand_accounts" eval="True" />
+        <field name="auto_expand_accounts_style_id" ref="profit_loss_style_account" />
+    </record>
+    <record id="ugb_guv_kpi_kontrolle_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_guv_kpi_kontrolle" />
+        <field
+            name="name"
+        >round((pbalp[('account_type', 'in', ('income', 'income_other', 'expense', 'expense_direct_cost', 'expense_depreciation')), ('l10n_at_ugb_profit_loss_position', 'in', ('nicht_zugeordnet', 'mehrfach'))][] or 0) - (nbalp[('account_type', 'in', ('income', 'income_other', 'expense', 'expense_direct_cost', 'expense_depreciation')), ('l10n_at_ugb_profit_loss_position', 'in', ('nicht_zugeordnet', 'mehrfach'))][] or 0), 2)</field>
+    </record>
+</odoo>

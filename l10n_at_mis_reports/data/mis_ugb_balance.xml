@@ -1,0 +1,1197 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="ugb_balance_style_group" model="mis.report.style">
+        <field name="name">Balance Sheet · Main Group Subtotal</field>
+        <field name="hide_empty_inherit" eval="False" />
+        <field name="hide_empty" eval="True" />
+        <field name="font_weight_inherit" eval="False" />
+        <field name="font_weight">bold</field>
+    </record>
+
+    <record id="ugb_balance_style_subgroup" model="mis.report.style">
+        <field name="name">Balance Sheet · Subgroup Subtotal</field>
+        <field name="hide_empty_inherit" eval="False" />
+        <field name="hide_empty" eval="True" />
+        <field name="font_weight_inherit" eval="False" />
+        <field name="font_weight">bold</field>
+        <field name="indent_level_inherit" eval="False" />
+        <field name="indent_level" eval="1" />
+    </record>
+
+    <record id="ugb_balance_style_leaf" model="mis.report.style">
+        <field name="name">Balance Sheet · Line Item</field>
+        <field name="hide_empty_inherit" eval="False" />
+        <field name="hide_empty" eval="True" />
+        <field name="indent_level_inherit" eval="False" />
+        <field name="indent_level" eval="2" />
+    </record>
+
+    <record id="ugb_balance_style_detail" model="mis.report.style">
+        <field name="name">Balance Sheet · Of Which</field>
+        <field name="hide_empty_inherit" eval="False" />
+        <field name="hide_empty" eval="True" />
+        <field name="indent_level_inherit" eval="False" />
+        <field name="indent_level" eval="3" />
+    </record>
+
+    <record id="ugb_balance_style_control" model="mis.report.style">
+        <field name="name">Balance Sheet · Reconciliation</field>
+        <field name="hide_empty_inherit" eval="False" />
+        <field name="hide_empty" eval="True" />
+    </record>
+
+    <record id="ugb_balance_style_hidden" model="mis.report.style">
+        <field name="name">Balance Sheet · Internal Total</field>
+        <field name="hide_always_inherit" eval="False" />
+        <field name="hide_always" eval="True" />
+    </record>
+
+    <record id="mis_report_ugb_balance" model="mis.report">
+        <field name="name">Balance Sheet under UGB (§ 224)</field>
+        <field
+            name="description"
+        >Balance sheet as of the reporting date under § 224 UGB, with prior-year comparison and reconciliation to the general ledger.</field>
+        <field name="style_id" ref="financial_style_amount" />
+        <field name="l10n_at_ugb_balance" eval="True" />
+    </record>
+
+    <record id="ugb_balance_kpi_assets_heading" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">assets_heading</field>
+        <field name="description">Assets</field>
+        <field name="sequence" eval="10" />
+        <field name="style_id" ref="financial_style_heading" />
+    </record>
+    <record
+        id="ugb_balance_kpi_assets_heading_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_assets_heading" />
+        <field name="name">AccountingNone</field>
+    </record>
+
+    <record id="ugb_balance_kpi_assets_fixed" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">assets_fixed</field>
+        <field name="description">A. Fixed assets</field>
+        <field name="sequence" eval="20" />
+        <field name="style_id" ref="ugb_balance_style_group" />
+    </record>
+    <record
+        id="ugb_balance_kpi_assets_fixed_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_assets_fixed" />
+        <field
+            name="name"
+        >assets_intangible + assets_tangible + assets_financial + noncurrent_unclassified</field>
+    </record>
+
+    <record id="ugb_balance_kpi_assets_intangible" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">assets_intangible</field>
+        <field name="description">I. Intangible assets</field>
+        <field name="sequence" eval="30" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+    </record>
+    <record
+        id="ugb_balance_kpi_assets_intangible_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_assets_intangible" />
+        <field name="name">AAI1 + AAI2 + AAI3</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aai1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAI1</field>
+        <field
+            name="description"
+        >1. Industrial property rights, concessions and licences</field>
+        <field name="sequence" eval="40" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aai1_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aai1" />
+        <field name="name">balance_sheet['AAI1']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aai2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAI2</field>
+        <field name="description">2. Goodwill</field>
+        <field name="sequence" eval="50" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aai2_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aai2" />
+        <field name="name">balance_sheet['AAI2']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aai3" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAI3</field>
+        <field name="description">3. Advance payments made</field>
+        <field name="sequence" eval="60" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aai3_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aai3" />
+        <field name="name">balance_sheet['AAI3']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_assets_tangible" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">assets_tangible</field>
+        <field name="description">II. Tangible assets</field>
+        <field name="sequence" eval="70" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+    </record>
+    <record
+        id="ugb_balance_kpi_assets_tangible_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_assets_tangible" />
+        <field name="name">AAII1 + AAII2 + AAII3 + AAII4 + AAII_other</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aaii1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAII1</field>
+        <field name="description">1. Land, rights and buildings</field>
+        <field name="sequence" eval="80" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aaii1_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aaii1" />
+        <field name="name">balance_sheet['AAII1']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aaii2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAII2</field>
+        <field name="description">2. Plant and machinery</field>
+        <field name="sequence" eval="90" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aaii2_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aaii2" />
+        <field name="name">balance_sheet['AAII2']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aaii3" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAII3</field>
+        <field name="description">3. Fixtures, equipment and other assets</field>
+        <field name="sequence" eval="100" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aaii3_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aaii3" />
+        <field name="name">balance_sheet['AAII3']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aaii4" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAII4</field>
+        <field
+            name="description"
+        >4. Advance payments and assets under construction</field>
+        <field name="sequence" eval="110" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aaii4_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aaii4" />
+        <field name="name">balance_sheet['AAII4']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aaii_other" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAII_other</field>
+        <field name="description">Tangible assets without further breakdown</field>
+        <field name="sequence" eval="120" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record
+        id="ugb_balance_kpi_aaii_other_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_aaii_other" />
+        <field name="name">balance_sheet['AAII_other']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_assets_financial" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">assets_financial</field>
+        <field name="description">III. Financial assets</field>
+        <field name="sequence" eval="130" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+    </record>
+    <record
+        id="ugb_balance_kpi_assets_financial_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_assets_financial" />
+        <field name="name">AAIII1 + AAIII2 + AAIII3 + AAIII4 + AAIII5 + AAIII6</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aaiii1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAIII1</field>
+        <field name="description">1. Shares in affiliated companies</field>
+        <field name="sequence" eval="140" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aaiii1_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aaiii1" />
+        <field name="name">balance_sheet['AAIII1']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aaiii2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAIII2</field>
+        <field name="description">2. Loans to affiliated companies</field>
+        <field name="sequence" eval="150" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aaiii2_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aaiii2" />
+        <field name="name">balance_sheet['AAIII2']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aaiii3" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAIII3</field>
+        <field name="description">3. Equity investments</field>
+        <field name="sequence" eval="160" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aaiii3_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aaiii3" />
+        <field name="name">balance_sheet['AAIII3']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aaiii4" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAIII4</field>
+        <field
+            name="description"
+        >4. Loans to companies in which an equity interest is held</field>
+        <field name="sequence" eval="170" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aaiii4_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aaiii4" />
+        <field name="name">balance_sheet['AAIII4']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aaiii5" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAIII5</field>
+        <field name="description">5. Investment securities</field>
+        <field name="sequence" eval="180" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aaiii5_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aaiii5" />
+        <field name="name">balance_sheet['AAIII5']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_aaiii6" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AAIII6</field>
+        <field name="description">6. Other loans</field>
+        <field name="sequence" eval="190" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_aaiii6_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_aaiii6" />
+        <field name="name">balance_sheet['AAIII6']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_noncurrent_unclassified" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">noncurrent_unclassified</field>
+        <field name="description">Fixed assets without further breakdown</field>
+        <field name="sequence" eval="200" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record
+        id="ugb_balance_kpi_noncurrent_unclassified_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_noncurrent_unclassified" />
+        <field name="name">balance_sheet['noncurrent_unclassified']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_assets_current" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">assets_current</field>
+        <field name="description">B. Current assets</field>
+        <field name="sequence" eval="210" />
+        <field name="style_id" ref="ugb_balance_style_group" />
+    </record>
+    <record
+        id="ugb_balance_kpi_assets_current_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_assets_current" />
+        <field name="name">inventories + receivables + current_securities + ABIV</field>
+    </record>
+
+    <record id="ugb_balance_kpi_inventories" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">inventories</field>
+        <field name="description">I. Inventories</field>
+        <field name="sequence" eval="220" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+    </record>
+    <record
+        id="ugb_balance_kpi_inventories_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_inventories" />
+        <field name="name">ABI1 + ABI2 + ABI3 + ABI4 + ABI5</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abi1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABI1</field>
+        <field name="description">1. Raw materials, consumables and supplies</field>
+        <field name="sequence" eval="230" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abi1_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abi1" />
+        <field name="name">balance_sheet['ABI1']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abi2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABI2</field>
+        <field name="description">2. Work in progress</field>
+        <field name="sequence" eval="240" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abi2_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abi2" />
+        <field name="name">balance_sheet['ABI2']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abi3" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABI3</field>
+        <field name="description">3. Finished goods and merchandise</field>
+        <field name="sequence" eval="250" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abi3_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abi3" />
+        <field name="name">balance_sheet['ABI3']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abi4" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABI4</field>
+        <field name="description">4. Unbilled services</field>
+        <field name="sequence" eval="260" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abi4_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abi4" />
+        <field name="name">balance_sheet['ABI4']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abi5" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABI5</field>
+        <field name="description">5. Advance payments made</field>
+        <field name="sequence" eval="270" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abi5_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abi5" />
+        <field name="name">balance_sheet['ABI5']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_receivables" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">receivables</field>
+        <field name="description">II. Receivables and other assets</field>
+        <field name="sequence" eval="280" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+    </record>
+    <record
+        id="ugb_balance_kpi_receivables_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_receivables" />
+        <field name="name">ABII1 + ABII2 + ABII3 + ABII4</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abii1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABII1</field>
+        <field name="description">1. Trade receivables</field>
+        <field name="sequence" eval="290" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abii1_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abii1" />
+        <field name="name">balance_sheet['ABII1']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abii2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABII2</field>
+        <field name="description">2. Receivables from affiliated companies</field>
+        <field name="sequence" eval="300" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abii2_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abii2" />
+        <field name="name">balance_sheet['ABII2']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abii3" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABII3</field>
+        <field
+            name="description"
+        >3. Receivables from companies in which an equity interest is held</field>
+        <field name="sequence" eval="310" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abii3_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abii3" />
+        <field name="name">balance_sheet['ABII3']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abii4" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABII4</field>
+        <field name="description">4. Other receivables and assets</field>
+        <field name="sequence" eval="320" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abii4_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abii4" />
+        <field name="name">balance_sheet['ABII4']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_current_securities" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">current_securities</field>
+        <field name="description">III. Securities and shares</field>
+        <field name="sequence" eval="330" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+    </record>
+    <record
+        id="ugb_balance_kpi_current_securities_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_current_securities" />
+        <field name="name">ABIII1 + ABIII2</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abiii1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABIII1</field>
+        <field name="description">1. Shares in affiliated companies</field>
+        <field name="sequence" eval="340" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abiii1_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abiii1" />
+        <field name="name">balance_sheet['ABIII1']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abiii2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABIII2</field>
+        <field name="description">2. Other securities and shares</field>
+        <field name="sequence" eval="350" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abiii2_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abiii2" />
+        <field name="name">balance_sheet['ABIII2']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_abiv" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ABIV</field>
+        <field name="description">IV. Cash in hand, cheques and bank balances</field>
+        <field name="sequence" eval="360" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_abiv_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_abiv" />
+        <field name="name">balance_sheet['ABIV']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_ac" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AC</field>
+        <field name="description">C. Prepayments and accrued income</field>
+        <field name="sequence" eval="370" />
+        <field name="style_id" ref="ugb_balance_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_ac_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_ac" />
+        <field name="name">balance_sheet['AC']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_ad" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">AD</field>
+        <field name="description">D. Deferred tax assets</field>
+        <field name="sequence" eval="380" />
+        <field name="style_id" ref="ugb_balance_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_ad_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_ad" />
+        <field name="name">balance_sheet['AD']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_assets_total" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">assets_total</field>
+        <field name="description">Total assets</field>
+        <field name="sequence" eval="390" />
+        <field name="style_id" ref="financial_style_total" />
+    </record>
+    <record
+        id="ugb_balance_kpi_assets_total_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_assets_total" />
+        <field name="name">assets_fixed + assets_current + AC + AD</field>
+    </record>
+
+    <record id="ugb_balance_kpi_liabilities_heading" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">liabilities_heading</field>
+        <field name="description">Equity and liabilities</field>
+        <field name="sequence" eval="400" />
+        <field name="style_id" ref="financial_style_heading" />
+    </record>
+    <record
+        id="ugb_balance_kpi_liabilities_heading_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_liabilities_heading" />
+        <field name="name">AccountingNone</field>
+    </record>
+
+    <record id="ugb_balance_kpi_equity" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">equity</field>
+        <field name="description">Equity (total)</field>
+        <field name="sequence" eval="410" />
+        <field name="style_id" ref="ugb_balance_style_hidden" />
+    </record>
+    <record id="ugb_balance_kpi_equity_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_equity" />
+        <field name="name">PAI + capital_reserves + retained_reserves + PAIV</field>
+    </record>
+
+    <record id="ugb_balance_kpi_equity_positive" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">equity_positive</field>
+        <field name="description">A. Equity</field>
+        <field name="sequence" eval="420" />
+        <field name="style_id" ref="ugb_balance_style_group" />
+    </record>
+    <record
+        id="ugb_balance_kpi_equity_positive_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_equity_positive" />
+        <field name="name">equity if (equity or 0) &gt;= 0 else AccountingNone</field>
+    </record>
+
+    <record id="ugb_balance_kpi_equity_negative" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">equity_negative</field>
+        <field name="description">A. Negative equity</field>
+        <field name="sequence" eval="430" />
+        <field name="style_id" ref="ugb_balance_style_group" />
+    </record>
+    <record
+        id="ugb_balance_kpi_equity_negative_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_equity_negative" />
+        <field name="name">equity if (equity or 0) &lt; 0 else AccountingNone</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pai" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PAI</field>
+        <field name="description">I. Called-up nominal capital</field>
+        <field name="sequence" eval="440" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pai_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pai" />
+        <field name="name">balance_sheet['PAI']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_capital_reserves" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">capital_reserves</field>
+        <field name="description">II. Capital reserves</field>
+        <field name="sequence" eval="450" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+    </record>
+    <record
+        id="ugb_balance_kpi_capital_reserves_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_capital_reserves" />
+        <field name="name">PAII1 + PAII2</field>
+    </record>
+
+    <record id="ugb_balance_kpi_paii1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PAII1</field>
+        <field name="description">1. Restricted capital reserves</field>
+        <field name="sequence" eval="460" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_paii1_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_paii1" />
+        <field name="name">balance_sheet['PAII1']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_paii2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PAII2</field>
+        <field name="description">2. Unrestricted capital reserves</field>
+        <field name="sequence" eval="470" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_paii2_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_paii2" />
+        <field name="name">balance_sheet['PAII2']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_retained_reserves" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">retained_reserves</field>
+        <field name="description">III. Retained earnings reserves</field>
+        <field name="sequence" eval="480" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+    </record>
+    <record
+        id="ugb_balance_kpi_retained_reserves_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_retained_reserves" />
+        <field name="name">PAIII1 + PAIII2 + PAIII3</field>
+    </record>
+
+    <record id="ugb_balance_kpi_paiii1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PAIII1</field>
+        <field name="description">1. Legal reserve</field>
+        <field name="sequence" eval="490" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_paiii1_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_paiii1" />
+        <field name="name">balance_sheet['PAIII1']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_paiii2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PAIII2</field>
+        <field
+            name="description"
+        >2. Reserves required by the articles of association</field>
+        <field name="sequence" eval="500" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_paiii2_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_paiii2" />
+        <field name="name">balance_sheet['PAIII2']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_paiii3" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PAIII3</field>
+        <field name="description">3. Other retained earnings reserves</field>
+        <field name="sequence" eval="510" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_paiii3_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_paiii3" />
+        <field name="name">balance_sheet['PAIII3']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_paiv" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PAIV</field>
+        <field name="description">IV. Balance sheet profit (loss)</field>
+        <field name="sequence" eval="520" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+    </record>
+    <record id="ugb_balance_kpi_paiv_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_paiv" />
+        <field name="name">balance_sheet['PAIV']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_profit_forward" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">profit_forward</field>
+        <field name="description">Of which profit or loss carried forward</field>
+        <field name="sequence" eval="530" />
+        <field name="style_id" ref="ugb_balance_style_detail" />
+    </record>
+    <record
+        id="ugb_balance_kpi_profit_forward_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_profit_forward" />
+        <field name="name">balance_sheet['profit_forward']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_year_result" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">year_result</field>
+        <field name="description">Of which result for the current financial year</field>
+        <field name="sequence" eval="540" />
+        <field name="style_id" ref="ugb_balance_style_detail" />
+    </record>
+    <record
+        id="ugb_balance_kpi_year_result_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_year_result" />
+        <field name="name">balance_sheet['year_result']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_provisions" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">provisions</field>
+        <field name="description">B. Provisions</field>
+        <field name="sequence" eval="550" />
+        <field name="style_id" ref="ugb_balance_style_group" />
+    </record>
+    <record
+        id="ugb_balance_kpi_provisions_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_provisions" />
+        <field name="name">PBI + PBII + PBIII + PBIV</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pbi" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PBI</field>
+        <field name="description">1. Provisions for severance payments</field>
+        <field name="sequence" eval="560" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pbi_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pbi" />
+        <field name="name">balance_sheet['PBI']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pbii" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PBII</field>
+        <field name="description">2. Pension provisions</field>
+        <field name="sequence" eval="570" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pbii_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pbii" />
+        <field name="name">balance_sheet['PBII']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pbiii" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PBIII</field>
+        <field name="description">3. Tax provisions</field>
+        <field name="sequence" eval="580" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pbiii_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pbiii" />
+        <field name="name">balance_sheet['PBIII']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pbiv" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PBIV</field>
+        <field name="description">4. Other provisions</field>
+        <field name="sequence" eval="590" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pbiv_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pbiv" />
+        <field name="name">balance_sheet['PBIV']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_liabilities" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">liabilities</field>
+        <field name="description">C. Liabilities</field>
+        <field name="sequence" eval="600" />
+        <field name="style_id" ref="ugb_balance_style_group" />
+    </record>
+    <record
+        id="ugb_balance_kpi_liabilities_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_liabilities" />
+        <field
+            name="name"
+        >PCI + PCII + PCIII + PCIV + PCV + PCVI + PCVII + other_liabilities</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pci" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PCI</field>
+        <field name="description">1. Bonds</field>
+        <field name="sequence" eval="610" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pci_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pci" />
+        <field name="name">balance_sheet['PCI']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pcii" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PCII</field>
+        <field name="description">2. Amounts owed to credit institutions</field>
+        <field name="sequence" eval="620" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pcii_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pcii" />
+        <field name="name">balance_sheet['PCII']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pciii" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PCIII</field>
+        <field name="description">3. Advance payments received on orders</field>
+        <field name="sequence" eval="630" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pciii_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pciii" />
+        <field name="name">balance_sheet['PCIII']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pciv" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PCIV</field>
+        <field name="description">4. Trade payables</field>
+        <field name="sequence" eval="640" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pciv_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pciv" />
+        <field name="name">balance_sheet['PCIV']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pcv" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PCV</field>
+        <field name="description">5. Bills payable</field>
+        <field name="sequence" eval="650" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pcv_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pcv" />
+        <field name="name">balance_sheet['PCV']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pcvi" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PCVI</field>
+        <field name="description">6. Amounts owed to affiliated companies</field>
+        <field name="sequence" eval="660" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pcvi_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pcvi" />
+        <field name="name">balance_sheet['PCVI']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pcvii" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PCVII</field>
+        <field
+            name="description"
+        >7. Amounts owed to companies in which an equity interest is held</field>
+        <field name="sequence" eval="670" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pcvii_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pcvii" />
+        <field name="name">balance_sheet['PCVII']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_other_liabilities" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">other_liabilities</field>
+        <field name="description">8. Other liabilities</field>
+        <field name="sequence" eval="680" />
+        <field name="style_id" ref="ugb_balance_style_subgroup" />
+    </record>
+    <record
+        id="ugb_balance_kpi_other_liabilities_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_other_liabilities" />
+        <field name="name">PCVIII1 + PCVIII2 + PCVIII3 + PCVIII4</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pcviii1" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PCVIII1</field>
+        <field name="description">Of which taxes</field>
+        <field name="sequence" eval="690" />
+        <field name="style_id" ref="ugb_balance_style_detail" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pcviii1_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pcviii1" />
+        <field name="name">balance_sheet['PCVIII1']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pcviii2" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PCVIII2</field>
+        <field name="description">Of which social security</field>
+        <field name="sequence" eval="700" />
+        <field name="style_id" ref="ugb_balance_style_detail" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pcviii2_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pcviii2" />
+        <field name="name">balance_sheet['PCVIII2']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pcviii3" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PCVIII3</field>
+        <field name="description">Further other liabilities</field>
+        <field name="sequence" eval="710" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pcviii3_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pcviii3" />
+        <field name="name">balance_sheet['PCVIII3']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pcviii4" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PCVIII4</field>
+        <field name="description">Other liabilities without further breakdown</field>
+        <field name="sequence" eval="720" />
+        <field name="style_id" ref="ugb_balance_style_leaf" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pcviii4_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pcviii4" />
+        <field name="name">balance_sheet['PCVIII4']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_pd" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">PD</field>
+        <field name="description">D. Accruals and deferred income</field>
+        <field name="sequence" eval="730" />
+        <field name="style_id" ref="ugb_balance_style_group" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record id="ugb_balance_kpi_pd_expression" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="ugb_balance_kpi_pd" />
+        <field name="name">balance_sheet['PD']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_liabilities_total" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">liabilities_total</field>
+        <field name="description">Total equity and liabilities</field>
+        <field name="sequence" eval="740" />
+        <field name="style_id" ref="financial_style_total" />
+    </record>
+    <record
+        id="ugb_balance_kpi_liabilities_total_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_liabilities_total" />
+        <field name="name">equity + provisions + liabilities + PD</field>
+    </record>
+
+    <record id="ugb_balance_kpi_control_heading" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">control_heading</field>
+        <field name="description">Reconciliation to the general ledger</field>
+        <field name="sequence" eval="750" />
+        <field name="style_id" ref="financial_style_heading" />
+    </record>
+    <record
+        id="ugb_balance_kpi_control_heading_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_control_heading" />
+        <field name="name">AccountingNone</field>
+    </record>
+
+    <record id="ugb_balance_kpi_assigned_difference" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">assigned_difference</field>
+        <field
+            name="description"
+        >Difference between assets and equity and liabilities</field>
+        <field name="sequence" eval="760" />
+        <field name="style_id" ref="ugb_balance_style_control" />
+    </record>
+    <record
+        id="ugb_balance_kpi_assigned_difference_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_assigned_difference" />
+        <field
+            name="name"
+        >round((assets_total or 0) - (liabilities_total or 0), 2)</field>
+    </record>
+
+    <record id="ugb_balance_kpi_unassigned_debit" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">unassigned_debit</field>
+        <field name="description">Unallocated debit balances</field>
+        <field name="sequence" eval="770" />
+        <field name="style_id" ref="ugb_balance_style_control" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record
+        id="ugb_balance_kpi_unassigned_debit_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_unassigned_debit" />
+        <field name="name">balance_sheet['unassigned_debit']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_unassigned_credit" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">unassigned_credit</field>
+        <field name="description">Unallocated credit balances</field>
+        <field name="sequence" eval="780" />
+        <field name="style_id" ref="ugb_balance_style_control" />
+        <field name="auto_expand_accounts" eval="True" />
+    </record>
+    <record
+        id="ugb_balance_kpi_unassigned_credit_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_unassigned_credit" />
+        <field name="name">balance_sheet['unassigned_credit']</field>
+    </record>
+
+    <record id="ugb_balance_kpi_ledger_difference" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="name">ledger_difference</field>
+        <field name="description">General ledger reconciliation difference</field>
+        <field name="sequence" eval="790" />
+        <field name="style_id" ref="financial_style_total" />
+    </record>
+    <record
+        id="ugb_balance_kpi_ledger_difference_expression"
+        model="mis.report.kpi.expression"
+    >
+        <field name="kpi_id" ref="ugb_balance_kpi_ledger_difference" />
+        <field
+            name="name"
+        >round(assigned_difference + (unassigned_debit or 0) - (unassigned_credit or 0), 2)</field>
+    </record>
+
+    <record id="mis_instance_ugb_balance" model="mis.report.instance">
+        <field name="name">Balance Sheet under UGB (§ 224)</field>
+        <field name="report_id" ref="mis_report_ugb_balance" />
+        <field name="company_id" eval="False" />
+        <field name="target_move">posted</field>
+        <field name="comparison_mode" eval="True" />
+        <field name="display_columns_description" eval="True" />
+        <field name="widget_show_filters" eval="False" />
+        <field name="widget_show_pivot_date" eval="True" />
+    </record>
+
+    <record id="mis_period_ugb_balance_current" model="mis.report.instance.period">
+        <field name="name">Reporting Date</field>
+        <field name="report_instance_id" ref="mis_instance_ugb_balance" />
+        <field name="sequence" eval="10" />
+        <field name="source">actuals</field>
+        <field name="mode">relative</field>
+        <field name="type">d</field>
+        <field name="offset" eval="0" />
+        <field name="duration" eval="1" />
+    </record>
+
+    <record id="mis_period_ugb_balance_previous" model="mis.report.instance.period">
+        <field name="name">Prior Year End</field>
+        <field name="report_instance_id" ref="mis_instance_ugb_balance" />
+        <field name="sequence" eval="20" />
+        <field name="source">actuals</field>
+        <field name="mode">relative</field>
+        <field name="type">y</field>
+        <field name="offset" eval="-1" />
+        <field name="duration" eval="1" />
+    </record>
+</odoo>
