@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="profit_loss_style_group" model="mis.report.style">
+        <field name="name">Profit and Loss · Group</field>
+        <field name="dp_inherit" eval="False" />
+        <field name="dp" eval="2" />
+        <field name="font_weight_inherit" eval="False" />
+        <field name="font_weight">bold</field>
+        <field name="indent_level_inherit" eval="False" />
+        <field name="indent_level" eval="1" />
+    </record>
+    <record id="profit_loss_style_subtotal" model="mis.report.style">
+        <field name="name">Profit and Loss · Subtotal</field>
+        <field name="dp_inherit" eval="False" />
+        <field name="dp" eval="2" />
+        <field name="font_weight_inherit" eval="False" />
+        <field name="font_weight">bold</field>
+        <field name="background_color_inherit" eval="False" />
+        <field name="background_color">#EEEEEE</field>
+    </record>
+    <record id="profit_loss_style_total" model="mis.report.style">
+        <field name="name">Profit and Loss · Total</field>
+        <field name="dp_inherit" eval="False" />
+        <field name="dp" eval="2" />
+        <field name="font_weight_inherit" eval="False" />
+        <field name="font_weight">bold</field>
+        <field name="background_color_inherit" eval="False" />
+        <field name="background_color">#D9E1F2</field>
+    </record>
+    <record id="profit_loss_style_heading" model="mis.report.style">
+        <field name="name">Profit and Loss · Heading</field>
+        <field name="dp_inherit" eval="False" />
+        <field name="dp" eval="2" />
+        <field name="font_weight_inherit" eval="False" />
+        <field name="font_weight">bold</field>
+        <field name="hide_empty_inherit" eval="False" />
+        <field name="hide_empty" eval="False" />
+    </record>
+    <record id="profit_loss_style_check" model="mis.report.style">
+        <field name="name">Profit and Loss · Check</field>
+        <field name="dp_inherit" eval="False" />
+        <field name="dp" eval="2" />
+        <field name="hide_empty_inherit" eval="False" />
+        <field name="hide_empty" eval="True" />
+        <field name="color_inherit" eval="False" />
+        <field name="color">#C00000</field>
+    </record>
+    <record id="profit_loss_style_account" model="mis.report.style">
+        <field name="name">Profit and Loss · Account</field>
+        <field name="dp_inherit" eval="False" />
+        <field name="dp" eval="2" />
+        <field name="font_weight_inherit" eval="False" />
+        <field name="font_weight">nornal</field>
+        <field name="indent_level_inherit" eval="False" />
+        <field name="indent_level" eval="2" />
+    </record>
+    <record id="profit_loss_style_base" model="mis.report.style">
+        <field name="name">Profit and Loss · Base</field>
+        <field name="dp_inherit" eval="False" />
+        <field name="dp" eval="2" />
+        <field name="hide_empty_inherit" eval="False" />
+        <field name="hide_empty" eval="True" />
+    </record>
+    <record id="financial_style_amount" model="mis.report.style">
+        <field name="name">Financial Report · Amount</field>
+        <field name="dp_inherit" eval="False" />
+        <field name="dp" eval="2" />
+    </record>
+    <record id="financial_style_heading" model="mis.report.style">
+        <field name="name">Financial Report · Heading</field>
+        <field name="font_weight_inherit" eval="False" />
+        <field name="font_weight">bold</field>
+        <field name="color_inherit" eval="False" />
+        <field name="color">#1F3864</field>
+    </record>
+    <record id="financial_style_total" model="mis.report.style">
+        <field name="name">Financial Report · Total</field>
+        <field name="font_weight_inherit" eval="False" />
+        <field name="font_weight">bold</field>
+        <field name="background_color_inherit" eval="False" />
+        <field name="background_color">#E9EDF3</field>
+    </record>
+</odoo>
