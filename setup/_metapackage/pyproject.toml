@@ -1,0 +1,11 @@
+[project]
+name = "odoo-addons-oca-l10n-austria"
+version = "20.0.20261206.0"
+dependencies = [
+    "odoo-addon-l10n_at_pos_rksv==20.0.*",
+]
+classifiers=[
+    "Programming Language :: Python",
+    "Framework :: Odoo",
+    "Framework :: Odoo :: 20.0",
+]
