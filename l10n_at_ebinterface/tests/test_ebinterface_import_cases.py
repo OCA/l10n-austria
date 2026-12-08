@@ -75,6 +75,49 @@ class TestEbinterfaceImportCases(EbinterfaceCommon):
         self.assertEqual(bill.amount_total, 60)
         self.assertEqual(bill.state, "draft")
 
+    def test_zero_rate_purchase_tax_requires_unique_candidate(self):
+        taxes = self.env["account.tax"].with_company(self.receiver)
+        taxes.search(
+            [
+                *taxes._check_company_domain(self.receiver),
+                ("country_id", "=", self.receiver.account_fiscal_country_id.id),
+                ("type_tax_use", "=", "purchase"),
+                ("amount_type", "=", "percent"),
+                ("amount", "=", 0),
+            ]
+        ).active = False
+        template = self.chart.with_company(self.receiver).ref(
+            "account_tax_template_purchase_eu_0_code071"
+        )
+        first = template.copy({"name": "Teststeuer Null A", "active": True})
+        second = template.copy({"name": "Teststeuer Null B", "active": False})
+        self._autopost()
+        for category in ("E", "G"):
+            with self.subTest(category=category):
+                tree = self._tree()
+                for tax in tree.findall(".//{*}TaxItem"):
+                    set_tax(tax, "60.00", "0", category, "0.00")
+                set_totals(tree, "60.00")
+                ref = tree.find("{*}InvoiceNumber")
+
+                second.active = False
+                ref.text = f"TEST-NULL-EINDEUTIG-{category}"
+                bill = self._bill(tree)
+                self.assertEqual(bill.invoice_line_ids.tax_ids, first)
+                self.assertEqual(bill.amount_total, 60)
+                self.assertEqual(bill.state, "posted")
+
+                second.active = True
+                ref.text = f"TEST-NULL-MEHRDEUTIG-{category}"
+                bill = self._bill(tree)
+                self.assertFalse(bill.invoice_line_ids.tax_ids)
+                self.assertEqual(bill.amount_total, 60)
+                self.assertEqual(bill.state, "draft")
+                notes = " ".join(bill.message_ids.mapped("body"))
+                self.assertIn("Multiple 0% purchase taxes", notes)
+                self.assertIn(first.name, notes)
+                self.assertIn(second.name, notes)
+
     def test_global_rounding_uses_booked_base(self):
         self.receiver.tax_calculation_rounding_method = "round_globally"
         tree = self._tree()

@@ -4,6 +4,8 @@
 from copy import deepcopy
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
+from os import environ
+from pathlib import Path
 from unittest.mock import patch
 
 from lxml import etree
@@ -11,10 +13,9 @@ from lxml import etree
 from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import tagged
-from odoo.tools import file_open
 
 from ..models.res_partner import EBINTERFACE_FORMAT
-from .common import BILLER_VAT, IBAN, INVOICE_DATE, MODULE, EbinterfaceCommon
+from .common import BILLER_VAT, IBAN, INVOICE_DATE, EbinterfaceCommon
 
 
 @tagged("post_install", "-at_install")
@@ -43,8 +44,18 @@ class TestEbinterface(EbinterfaceCommon):
         due_date = tree.findtext("{*}PaymentConditions/{*}DueDate")
         self.assertEqual(due_date, str(invoice.invoice_date_due))
 
+    def test_federal_schema_is_not_bundled(self):
+        data_dir = Path(__file__).resolve().parents[1] / "data"
+        self.assertFalse((data_dir / "bund" / "ebinterface-6.1-bund.xsd").is_file())
+
     def test_export_meets_federal_schema(self):
         """e-Rechnung.gv.at requires the order reference and the supplier number."""
+        schema_path = Path(environ.get("L10N_AT_EBINTERFACE_BUND_XSD", ""))
+        if not schema_path.is_absolute() or not schema_path.is_file():
+            self.skipTest(
+                "Set L10N_AT_EBINTERFACE_BUND_XSD to the absolute path of an "
+                "existing ebInterface 6.1 federal XSD from e-Rechnung.gv.at."
+            )
         invoice = self._invoice()
         builder = type(self.builder)
         with patch.object(
@@ -53,8 +64,7 @@ class TestEbinterface(EbinterfaceCommon):
             xml, errors = self.builder._export_invoice(invoice)
         self.assertFalse(errors)
         tree = etree.fromstring(xml)
-        with file_open(f"{MODULE}/data/bund/ebinterface-6.1-bund.xsd", "rb") as source:
-            etree.XMLSchema(etree.parse(source)).assertValid(tree)
+        etree.XMLSchema(etree.parse(str(schema_path))).assertValid(tree)
         self.assertEqual(
             tree.findtext("{*}Biller/{*}InvoiceRecipientsBillerID"), "TEST-LIEF-1"
         )
@@ -123,13 +133,20 @@ class TestEbinterface(EbinterfaceCommon):
         self.assertEqual(bill.amount_tax, invoice.amount_tax)
         self.assertEqual(bill.amount_total, invoice.amount_total)
 
+    def test_quantity_with_binary_rounding_noise_passes_export_check(self):
+        invoice = self._invoice([self._line(20, quantity=0.3)])
+        line = invoice.invoice_line_ids
+        # A normal ORM write rounds the quantity to the configured UoM precision.
+        self.env.cache.set(line, line._fields["quantity"], 0.1 + 0.2)
+        self.assertFalse(self.builder._check_ebinterface_export(invoice))
+
     def test_quantity_with_more_than_four_decimals_blocks_sending(self):
         precision = self.env["decimal.precision"].search(
             [("name", "=", "Product Unit of Measure")]
         )
         precision.digits = 6
-        invoice = self._invoice([self._line(20, quantity=1.234567)])
-        self.assertEqual(invoice.invoice_line_ids.quantity, 1.234567)
+        invoice = self._invoice([self._line(20, quantity=1.23451)])
+        self.assertEqual(invoice.invoice_line_ids.quantity, 1.23451)
         with self.assertRaisesRegex(UserError, "quantity.*more than four"):
             self.sender._generate_and_send_invoices(invoice, sending_methods={"manual"})
         self.assertFalse(invoice.l10n_at_ebi_xml_id)
@@ -524,6 +541,23 @@ class TestEbinterface(EbinterfaceCommon):
         self.assertEqual(
             tree.findtext("{*}Biller/{*}VATIdentificationNumber"), "ATU00000000"
         )
+
+    def test_copied_sales_tax_uses_generic_export_category(self):
+        original = self.chart.ref("account_tax_template_sales_rev_charge_0_code021")
+        copied = original.copy({"name": "Teststeuer Ausgang"})
+        invoice = self._invoice([self._line(20, original), self._line(30, copied)])
+
+        tree = self._export_tree(invoice)
+        rates = tree.findall(".//{*}ListLineItem/{*}TaxItem/{*}TaxPercent")
+        self.assertEqual([rate.get("TaxCategoryCode") for rate in rates], ["AE", "E"])
+
+    def test_tax_template_requirement_is_documented(self):
+        addon_dir = Path(__file__).resolve().parents[1]
+        for filename in ("readme/CONFIGURE.md", "README.rst"):
+            with self.subTest(filename=filename):
+                documentation = (addon_dir / filename).read_text(encoding="utf-8")
+                text = " ".join(documentation.replace("`", "").split())
+                self.assertIn("requires the original l10n_at tax template XML ID", text)
 
     def test_acquisition_does_not_use_construction_reverse_charge(self):
         chart = self.chart.with_company(self.receiver)

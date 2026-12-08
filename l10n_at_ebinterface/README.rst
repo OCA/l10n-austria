@@ -48,6 +48,12 @@ Configuration
 3. Put the legal wording for exempt and reverse-charge taxes in their
    **Legal Notes**.
 
+Automatic matching of Austrian reverse-charge and intra-Community
+acquisition taxes requires the original ``l10n_at`` tax template XML ID.
+If only copied or custom taxes are configured for these imports, review
+the bills manually. On export, the template-specific ebInterface
+categories for Austrian 0% sales taxes also depend on these XML IDs.
+
 e-Rechnung.gv.at (Austrian federal government) also requires the order
 reference in **Customer Reference** and the supplier number assigned by
 the authority. The module does not check these rules; use the test
@@ -114,23 +120,17 @@ ebInterface is the Austrian e-invoicing standard of
 `AUSTRIAPRO <https://www.wko.at/netzwerke/austriapro-ebinterface-electronic-invoicing>`__
 (Austrian Federal Economic Chamber).
 
-The schemas in ``data/`` are not covered by the AGPL license of this
-module:
+The AUSTRIAPRO schemas in ``data/`` are outside the module's AGPL
+license. They are unchanged except for trailing whitespace. The standard
+is free to implement. `Schema
+source <https://github.com/austriapro/ebinterface-standards>`__ ·
+`WKO <https://www.wko.at/netzwerke/was-ist-ebinterface>`__
 
--  ``data/6p0/Invoice.xsd`` and ``data/6p1/Invoice.xsd``: copyright
-   AUSTRIAPRO, from
-   `austriapro/ebinterface-standards <https://github.com/austriapro/ebinterface-standards>`__.
-   According to
-   `WKO <https://www.wko.at/netzwerke/was-ist-ebinterface>`__, the
-   standard is free of charge for implementation.
--  ``data/bund/ebinterface-6.1-bund.xsd``: copyright BRZ GmbH, all
-   rights reserved, from
-   `e-Rechnung.gv.at <https://www.erechnung.gv.at/erb/de_AT/tec_formats_ebinterface>`__.
-   It is only used in a test, to check the export against the rules of
-   the federal government. It is removed on request of the copyright
-   holder.
-
-The files are unchanged except for trailing whitespace.
+The federal ebInterface 6.1 schema (copyright BRZ GmbH, all rights
+reserved) is distributed separately by e-Rechnung.gv.at. The optional
+export test uses the absolute path set in
+``L10N_AT_EBINTERFACE_BUND_XSD``.
+`e-Rechnung.gv.at <https://www.erechnung.gv.at/erb/de_AT/tec_formats_ebinterface>`__
 
 Maintainers
 -----------

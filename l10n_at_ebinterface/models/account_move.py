@@ -20,6 +20,11 @@ class AccountMove(models.Model):
         compute="_compute_l10n_at_ebi_xml_id",
         depends=["l10n_at_ebi_xml_file"],
     )
+    l10n_at_ebi_requires_review = fields.Boolean(
+        string="ebInterface Import Requires Review",
+        readonly=True,
+        copy=False,
+    )
 
     def _compute_l10n_at_ebi_xml_id(self):
         self._compute_linked_attachment_id("l10n_at_ebi_xml_id", "l10n_at_ebi_xml_file")
@@ -28,17 +33,14 @@ class AccountMove(models.Model):
         return [*super()._get_fields_to_detach(), "l10n_at_ebi_xml_file"]
 
     def _l10n_at_ebi_set_review(self, review):
-        # The journal posts an uploaded bill right after the import, with the same
-        # cursor. The precommit data would be lost with the next flush.
-        marked = self.env.cr.cache.setdefault("l10n_at_ebi_review", set())
+        # The journal calls _autopost_bill after the decoder's savepoint.
+        values = {"l10n_at_ebi_requires_review": review}
         if review:
-            marked.update(self.ids)
-            self.filtered(lambda move: move.auto_post != "no").auto_post = "no"
-        else:
-            marked.difference_update(self.ids)
+            values["auto_post"] = "no"
+        self.write(values)
 
     def _autopost_bill(self):
-        if self.id in self.env.cr.cache.get("l10n_at_ebi_review", ()):
+        if self.l10n_at_ebi_requires_review:
             return
         return super()._autopost_bill()
 

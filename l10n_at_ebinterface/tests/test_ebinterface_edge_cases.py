@@ -61,6 +61,51 @@ class TestEbinterfaceEdgeCases(AccountTestInvoicingCommon):
         self.assertEqual(bill.ref, tree.findtext("{*}InvoiceNumber"))
         self.assertTrue(bill.invoice_line_ids)
 
+    def test_decode_replaces_manual_draft_line(self):
+        bill = self._draft(
+            partner_id=self.vendor.id,
+            invoice_line_ids=[
+                self._prepare_invoice_line(name="Manuelle Testzeile", price_unit=37)
+            ],
+        )
+        self.assertEqual(bill.invoice_line_ids.mapped("name"), ["Manuelle Testzeile"])
+
+        tree = self._tree("PR-ENTWURFSZEILEN")
+        self._decode(tree, bill)
+
+        self.assertEqual(
+            bill.invoice_line_ids.mapped("name"), [tree.findtext(".//{*}Description")]
+        )
+        self.assertEqual(
+            (bill.amount_untaxed, bill.amount_tax, bill.amount_total), (60, 12, 72)
+        )
+        self.assertEqual(bill.amount_residual, 72)
+        self.assertNotIn("differ", " ".join(bill.message_ids.mapped("body")))
+        self.assertFalse(bill.l10n_at_ebi_requires_review)
+
+    def test_rolled_back_import_does_not_block_autopost(self):
+        self.company.autopost_bills = True
+        self.vendor.autopost_bills = "always"
+        bill = self._draft(
+            partner_id=self.vendor.id,
+            invoice_date=INVOICE_DATE,
+            ref="PR-MANUELLER-BELEG",
+            invoice_line_ids=[self._prepare_invoice_line(price_unit=37)],
+        )
+        tree = self._tree("PR-ZURUECKGEROLLT")
+        tree.set("ManualProcessing", "true")
+        with self.assertRaisesRegex(RuntimeError, "Rollback"), self.env.cr.savepoint():
+            self._decode(tree, bill)
+            bill._autopost_bill()
+            self.assertEqual(bill.state, "draft")
+            self.env.flush_all()
+            raise RuntimeError("Rollback")
+
+        self.assertEqual(bill.ref, "PR-MANUELLER-BELEG")
+        self.assertEqual(bill.invoice_line_ids.price_unit, 37)
+        bill._autopost_bill()
+        self.assertEqual(bill.state, "posted")
+
     def test_autopost_after_savepoint_retry(self):
         self.company.autopost_bills = True
         self.vendor.autopost_bills = "always"
@@ -168,7 +213,10 @@ class TestEbinterfaceEdgeCases(AccountTestInvoicingCommon):
         )
         bill = self._draft(fiscal_position_id=position.id)
         self.assertEqual(bill.tax_country_id.code, "AT")
+        self.assertFalse(self.builder._get_ebinterface_purchase_tax(bill, 0, "AE"))
         self.assertFalse(self.builder._get_ebinterface_purchase_tax(bill, 0, "K"))
+        position.tax_ids.tax_dest_id = tax
+        self.assertEqual(self.builder._get_ebinterface_purchase_tax(bill, 0, "AE"), tax)
 
     def test_supplier_vat_suffix_from_different_country(self):
         # Valid German national number, also the suffix of a valid Belgian VAT.

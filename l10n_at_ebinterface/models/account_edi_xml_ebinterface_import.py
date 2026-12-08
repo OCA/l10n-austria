@@ -74,7 +74,6 @@ class AccountEdiXmlEbinterfaceImport(models.AbstractModel):
         logs = []
         # Notes for the chatter that need no review.
         notes = []
-        invoice._l10n_at_ebi_set_review(False)
         if error := schema_error(tree):
             logs.append(
                 self.env._(
@@ -113,8 +112,8 @@ class AccountEdiXmlEbinterfaceImport(models.AbstractModel):
         body = Markup("<strong>%s</strong>") % self.env._(
             "Imported electronic invoice (ebInterface %s).", version
         )
-        if logs:
-            invoice._l10n_at_ebi_set_review(True)
+        if logs or invoice.l10n_at_ebi_requires_review:
+            invoice._l10n_at_ebi_set_review(bool(logs))
         if logs or notes:
             body += Markup("<ul>%s</ul>") % Markup().join(
                 Markup("<li>%s</li>") % log for log in logs + notes
@@ -240,7 +239,7 @@ class AccountEdiXmlEbinterfaceImport(models.AbstractModel):
             for line in _findall(tree, "Details/ItemList/ListLineItem")
         ]
         lines += self._get_ebinterface_document_adjustments(invoice, tree, sign, logs)
-        invoice.invoice_line_ids = lines
+        invoice.invoice_line_ids = [Command.clear(), *lines]
         self._log_ebinterface_unmapped_amounts(tree, invoice.currency_id, logs)
         for discount in _findall(tree, "PaymentConditions/Discount"):
             # The amount takes precedence over the percentage.
@@ -561,16 +560,9 @@ class AccountEdiXmlEbinterfaceImport(models.AbstractModel):
         tax = self.env["account.tax"]
         if tax_node is not None and (rate := _number(tax_node.text)) is not None:
             category = tax_node.get("TaxCategoryCode")
-            tax = self._get_ebinterface_purchase_tax(invoice, rate, category)
-            if not tax and category != "O":
-                logs.append(
-                    self.env._(
-                        "No purchase tax for %(rate)s%% (%(category)s) on '%(line)s'.",
-                        rate=rate,
-                        category=category or "-",
-                        line=name,
-                    )
-                )
+            tax = self._get_ebinterface_purchase_tax(
+                invoice, rate, category, logs=logs, line_name=name
+            )
             if tax.price_include and not tax.has_negative_factor:
                 price *= 1 + tax.amount / 100
 
@@ -681,7 +673,9 @@ class AccountEdiXmlEbinterfaceImport(models.AbstractModel):
         ):
             logs.append(self.env._("Other invoice taxes require manual review."))
 
-    def _get_ebinterface_purchase_tax(self, invoice, rate, category):
+    def _get_ebinterface_purchase_tax(
+        self, invoice, rate, category, *, logs=None, line_name=None
+    ):
         taxes = self.env["account.tax"]
         if category == "O":
             return taxes
@@ -704,13 +698,40 @@ class AccountEdiXmlEbinterfaceImport(models.AbstractModel):
                 candidates = candidates.filtered(
                     lambda tax: part in xmlids.get(tax.id, "")
                 )
-            return candidates if len(candidates) == 1 else taxes
-        taxes = taxes.search([*domain, ("amount", "=", rate)]).filtered(
-            lambda tax: not tax.has_negative_factor
-        )
-        candidates = taxes & mapped_taxes or taxes
-        excluded = candidates.filtered(lambda tax: not tax.price_include)
-        return (excluded or candidates)[:1]
+            tax = candidates if len(candidates) == 1 else taxes
+        else:
+            candidates = taxes.search([*domain, ("amount", "=", rate)]).filtered(
+                lambda tax: not tax.has_negative_factor
+            )
+            if rate:
+                candidates = candidates & mapped_taxes or candidates
+                excluded = candidates.filtered(lambda tax: not tax.price_include)
+                tax = (excluded or candidates)[:1]
+            elif len(candidates) > 1:
+                if logs is not None:
+                    logs.append(
+                        self.env._(
+                            "Multiple 0%% purchase taxes (%(category)s) on '%(line)s'. "
+                            "Select a tax from: %(candidates)s.",
+                            category=category or "-",
+                            line=line_name,
+                            candidates=", ".join(candidates.mapped("display_name")),
+                        )
+                    )
+                return taxes
+            else:
+                tax = candidates
+
+        if not tax and logs is not None:
+            logs.append(
+                self.env._(
+                    "No purchase tax for %(rate)s%% (%(category)s) on '%(line)s'.",
+                    rate=rate,
+                    category=category or "-",
+                    line=line_name,
+                )
+            )
+        return tax
 
     def _check_ebinterface_import_totals(self, invoice, tree, sign, logs):
         currency = invoice.currency_id

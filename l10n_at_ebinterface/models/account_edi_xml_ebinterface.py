@@ -5,6 +5,7 @@ import re
 from collections import defaultdict
 from decimal import Decimal
 from functools import lru_cache
+from math import isclose, ulp
 
 from lxml import etree
 from stdnum import iban
@@ -100,7 +101,10 @@ class AccountEdiXmlEbinterface(models.AbstractModel):
         if not lines:
             errors.append(self.env._("Add at least one invoice line."))
         for line in lines:
-            if line.quantity != float(_decimal(line.quantity, 4)):
+            quantity = line.quantity
+            rounded = float(_decimal(quantity, 4))
+            # Allow the adjacent float produced by binary arithmetic (e.g. 0.1 + 0.2).
+            if not isclose(quantity, rounded, rel_tol=0, abs_tol=ulp(rounded)):
                 errors.append(
                     self.env._(
                         "The quantity on '%s' has more than four decimal places.",

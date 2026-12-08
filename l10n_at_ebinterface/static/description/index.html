@@ -400,6 +400,11 @@ account with IBAN.</li>
 <li>Put the legal wording for exempt and reverse-charge taxes in their
 <strong>Legal Notes</strong>.</li>
 </ol>
+<p>Automatic matching of Austrian reverse-charge and intra-Community
+acquisition taxes requires the original <tt class="docutils literal">l10n_at</tt> tax template XML ID.
+If only copied or custom taxes are configured for these imports, review
+the bills manually. On export, the template-specific ebInterface
+categories for Austrian 0% sales taxes also depend on these XML IDs.</p>
 <p>e-Rechnung.gv.at (Austrian federal government) also requires the order
 reference in <strong>Customer Reference</strong> and the supplier number assigned by
 the authority. The module does not check these rules; use the test
@@ -461,23 +466,16 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <p>ebInterface is the Austrian e-invoicing standard of
 <a class="reference external" href="https://www.wko.at/netzwerke/austriapro-ebinterface-electronic-invoicing">AUSTRIAPRO</a>
 (Austrian Federal Economic Chamber).</p>
-<p>The schemas in <tt class="docutils literal">data/</tt> are not covered by the AGPL license of this
-module:</p>
-<ul class="simple">
-<li><tt class="docutils literal">data/6p0/Invoice.xsd</tt> and <tt class="docutils literal">data/6p1/Invoice.xsd</tt>: copyright
-AUSTRIAPRO, from
-<a class="reference external" href="https://github.com/austriapro/ebinterface-standards">austriapro/ebinterface-standards</a>.
-According to
-<a class="reference external" href="https://www.wko.at/netzwerke/was-ist-ebinterface">WKO</a>, the
-standard is free of charge for implementation.</li>
-<li><tt class="docutils literal"><span class="pre">data/bund/ebinterface-6.1-bund.xsd</span></tt>: copyright BRZ GmbH, all
-rights reserved, from
-<a class="reference external" href="https://www.erechnung.gv.at/erb/de_AT/tec_formats_ebinterface">e-Rechnung.gv.at</a>.
-It is only used in a test, to check the export against the rules of
-the federal government. It is removed on request of the copyright
-holder.</li>
-</ul>
-<p>The files are unchanged except for trailing whitespace.</p>
+<p>The AUSTRIAPRO schemas in <tt class="docutils literal">data/</tt> are outside the module’s AGPL
+license. They are unchanged except for trailing whitespace. The standard
+is free to implement. <a class="reference external" href="https://github.com/austriapro/ebinterface-standards">Schema
+source</a> ·
+<a class="reference external" href="https://www.wko.at/netzwerke/was-ist-ebinterface">WKO</a></p>
+<p>The federal ebInterface 6.1 schema (copyright BRZ GmbH, all rights
+reserved) is distributed separately by e-Rechnung.gv.at. The optional
+export test uses the absolute path set in
+<tt class="docutils literal">L10N_AT_EBINTERFACE_BUND_XSD</tt>.
+<a class="reference external" href="https://www.erechnung.gv.at/erb/de_AT/tec_formats_ebinterface">e-Rechnung.gv.at</a></p>
 </div>
 <div class="section" id="maintainers">
 <h2><a class="toc-backref" href="#toc-entry-9">Maintainers</a></h2>
