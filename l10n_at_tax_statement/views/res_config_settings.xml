@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 ffriedolin. License AGPL-3.0 or later. -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.finanzonline</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="FinanzOnline" invisible="country_code != 'AT'">
+                    <setting company_dependent="1">
+                        <field name="l10n_at_fastnr" />
+                    </setting>
+                    <setting company_dependent="1" help="Leave empty for self-filing.">
+                        <field name="l10n_at_submitter_fastnr" />
+                    </setting>
+                    <setting company_dependent="1">
+                        <field name="l10n_at_customer_info" />
+                    </setting>
+                    <setting company_dependent="1">
+                        <field name="l10n_at_settlement_account_id" />
+                    </setting>
+                    <setting company_dependent="1">
+                        <field name="l10n_at_settlement_journal_id" />
+                    </setting>
+                    <setting company_dependent="1">
+                        <field name="l10n_at_settlement_rounding_account_id" />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

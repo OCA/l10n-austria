@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 ffriedolin. License AGPL-3.0 or later. -->
+<odoo>
+    <record id="paperformat_tax_detail_report" model="report.paperformat">
+        <field name="name">Tax Detail Report (A4 Portrait)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">32</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">9</field>
+        <field name="margin_right">9</field>
+        <field name="header_spacing">24</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="action_tax_statement_report" model="ir.actions.report">
+        <field name="name">Tax Detail Report</field>
+        <field name="model">l10n.at.tax.statement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_at_tax_statement.tax_detail_report</field>
+        <field name="print_report_name">object._tax_detail_filename()[:-4]</field>
+        <field name="binding_model_id" eval="False" />
+        <field name="paperformat_id" ref="paperformat_tax_detail_report" />
+    </record>
+    <record id="action_print_tax_statement" model="ir.actions.server">
+        <field name="name">Austrian Tax Statement</field>
+        <field name="model_id" ref="model_l10n_at_tax_statement" />
+        <field name="binding_model_id" ref="model_l10n_at_tax_statement" />
+        <field name="binding_type">report</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_print()</field>
+    </record>
+    <record id="action_tax_statement_legacy_report" model="ir.actions.report">
+        <field name="name">Austrian Tax Statement</field>
+        <field name="model">l10n.at.tax.statement</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">l10n_at_tax_statement.tax_statement_report</field>
+    </record>
+    <template id="tax_statement_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="statement">
+                <div class="page">
+                    <h2>
+                        <span t-field="statement.kind" />
+                    </h2>
+                    <p>
+                        <span t-field="statement.company_id" />
+                        <span t-field="statement.date_from" /> –
+                        <span t-field="statement.date_to" />
+                        <span t-field="statement.state" />
+                    </p>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Tax Code</th>
+                                <th class="text-end">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="statement.line_ids" t-as="line">
+                                <td>
+                                    <span t-field="line.code" />
+                                </td>
+                                <td class="text-end">
+                                    <span t-field="line.amount" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+    <template id="tax_detail_report_header">
+        <div
+            class="header"
+            style="font-size: 8pt; line-height: 1.2; border-bottom: 1px solid #777;"
+        >
+            <table style="width: 100%;">
+                <tr>
+                    <td class="align-top">
+                        <t t-set="partner" t-value="statement.company_id.partner_id" />
+                        <strong t-field="statement.company_id.name" />
+                        <div t-if="partner.street or partner.street2">
+                            <span t-field="partner.street" />
+                            <span t-field="partner.street2" />
+                        </div>
+                        <div t-if="partner.zip or partner.city">
+                            <span t-field="partner.zip" />
+                            <span t-field="partner.city" />
+                        </div>
+                        <div t-if="not report['tax_number']">Tax number missing</div>
+                        <t
+                            t-foreach="['tax_number', 'submitter_tax_number']"
+                            t-as="key"
+                        >
+                            <div t-if="report[key]">
+                                <!-- Separate blocks keep each label translatable. -->
+                                <div
+                                    class="d-inline"
+                                    t-if="key == 'submitter_tax_number'"
+                                >Submitter:</div>
+                                <div class="d-inline">Tax Office</div>
+                                <span t-out="report[key][:2]" />
+                                <div class="d-inline ms-2">Tax No.:</div>
+                                <span t-out="report[key]" />
+                            </div>
+                        </t>
+                    </td>
+                    <td class="align-top">
+                        <t t-out="0" />
+                    </td>
+                    <td class="align-top text-end" t-if="report_type == 'pdf'">
+                        Page <span class="page" /> / <span class="topage" />
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+    <template id="tax_detail_report_style">
+        <style>
+            .esn { font-size: 8pt; }
+            .esn table { width: 100%; border-collapse: collapse; }
+            .esn .esn-summary { table-layout: fixed; margin-bottom: 3mm; }
+            .esn .esn-documents { table-layout: fixed; }
+            .esn th, .esn td { padding: 0.45mm 1mm; vertical-align: top; }
+            .esn th { background: #eee; }
+            .esn .esn-amount { text-align: right; white-space: nowrap; }
+            .esn .esn-clip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .esn thead { display: table-header-group; }
+            .esn tr { page-break-inside: avoid; }
+            .esn h2, .esn h3 { page-break-after: avoid; }
+            .esn h2 { font-size: 14pt; }
+            .esn h3 { font-size: 10pt; margin: 3mm 0 1mm; }
+            .esn .esn-total { border-top: 1px solid #777; }
+            .esn .esn-heading { background: #f5f5f5; font-weight: bold; }
+        </style>
+    </template>
+    <template id="tax_detail_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="statement">
+                <t t-set="report" t-value="statement._get_tax_detail_report_data()" />
+                <t
+                    t-set="amount"
+                    t-value="statement._get_tax_detail_amount_formatter()"
+                />
+                <t t-call="l10n_at_tax_statement.tax_detail_report_header">
+                    <div>
+                        <div class="d-inline">From:</div>
+                        <span
+                            t-field="statement.date_from"
+                            t-options="{'format': 'LLLL yyyy'}"
+                        />
+                        <div class="d-inline ms-2">To:</div>
+                        <span
+                            t-field="statement.date_to"
+                            t-options="{'format': 'LLLL yyyy'}"
+                        />
+                    </div>
+                    <div>
+                        <div class="d-inline">Created on:</div>
+                        <span t-out="report['date']" t-options="{'widget': 'date'}" />
+                    </div>
+                    <div>
+                        Amounts in <span t-field="statement.currency_id.name" />
+                    </div>
+                </t>
+                <div
+                    class="article"
+                    t-att-data-oe-model="statement._name"
+                    t-att-data-oe-id="statement.id"
+                    t-att-data-oe-lang="statement.env.context.get('lang')"
+                >
+                    <t t-call="l10n_at_tax_statement.tax_detail_report_style" />
+                    <div class="page esn">
+                        <h2>Tax Detail Report</h2>
+                        <div>
+                            <span t-field="statement.state" />
+                        </div>
+                        <t t-set="settlement" t-value="report['settlement']" />
+                        <t t-set="is_credit" t-value="settlement['declared'] &lt; 0" />
+                        <t
+                            t-set="payable"
+                            t-value="amount(-settlement['declared'] if is_credit else settlement['declared'])"
+                        />
+                        <h3>VAT Statement Overview</h3>
+                        <table class="esn-overview">
+                            <tbody>
+                                <tr>
+                                    <td>Total VAT Due (+)</td>
+                                    <td
+                                        class="esn-amount"
+                                        t-out="amount(settlement['due'])"
+                                    />
+                                </tr>
+                                <tr>
+                                    <td>Total Deductible Input VAT (-)</td>
+                                    <td
+                                        class="esn-amount"
+                                        t-out="amount(settlement['credit'])"
+                                    />
+                                </tr>
+                                <tr class="esn-total fw-bold">
+                                    <td>
+                                        <span t-if="is_credit">VAT Credit</span>
+                                        <span t-else="">VAT Payable</span>
+                                    </td>
+                                    <td class="esn-amount" t-out="payable" />
+                                </tr>
+                                <tr t-if="settlement['booked'] is not None">
+                                    <td>Booked VAT</td>
+                                    <td
+                                        class="esn-amount"
+                                        t-out="amount(settlement['booked'])"
+                                    />
+                                </tr>
+                                <tr t-if="settlement['difference'] is not None">
+                                    <td>VAT Difference</td>
+                                    <td
+                                        class="esn-amount"
+                                        t-out="amount(settlement['difference'])"
+                                    />
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3>Summary Sheet</h3>
+                        <table class="esn-summary">
+                            <colgroup>
+                                <col style="width: 12%;" />
+                                <col style="width: 56%;" />
+                                <col style="width: 16%;" />
+                                <col style="width: 16%;" />
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>Tax Code</th>
+                                    <th>Description</th>
+                                    <th class="esn-amount">Tax Base</th>
+                                    <th class="esn-amount">VAT</th>
+                                </tr>
+                            </thead>
+                            <tbody
+                                t-foreach="report['form']['sections']"
+                                t-as="section"
+                            >
+                                <tr class="esn-heading">
+                                    <td colspan="4" t-out="section['title']" />
+                                </tr>
+                                <t t-foreach="section['rows']" t-as="line">
+                                    <tr t-if="line['type'] == 'heading'">
+                                        <td />
+                                        <td
+                                            colspan="3"
+                                            class="fst-italic"
+                                            t-out="line['label']"
+                                        />
+                                    </tr>
+                                    <tr
+                                        t-else=""
+                                        t-att-class="'esn-total fw-bold' if line['type'] == 'subtotal' else None"
+                                    >
+                                        <td
+                                            t-if="line['type'] == 'subtotal'"
+                                            colspan="2"
+                                            t-out="line['label']"
+                                        />
+                                        <t t-else="">
+                                            <td t-out="line['code']" />
+                                            <td t-out="line['label']" />
+                                        </t>
+                                        <td
+                                            t-foreach="('base', 'tax')"
+                                            t-as="column"
+                                            class="esn-amount"
+                                        >
+                                            <t
+                                                t-if="line.get(column) is not None"
+                                                t-out="amount(line[column])"
+                                            />
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tbody class="esn-total fw-bold">
+                                <tr>
+                                    <td>095</td>
+                                    <td colspan="2">
+                                        <span t-if="is_credit">VAT Credit</span>
+                                        <span t-else="">VAT Payable</span>
+                                    </td>
+                                    <td class="esn-amount" t-out="payable" />
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3>VAT Control</h3>
+                        <t t-set="tax_control" t-value="report['tax_control']" />
+                        <p
+                            t-if="tax_control is None"
+                        >Account figures are unavailable for this statement.</p>
+                        <table t-else="" class="esn-control">
+                            <thead>
+                                <tr>
+                                    <th>Tax Account</th>
+                                    <th class="esn-amount">Control Account</th>
+                                    <th class="esn-amount">VAT from Tax Base</th>
+                                    <th class="esn-amount">Difference</th>
+                                </tr>
+                            </thead>
+                            <tbody t-foreach="(False, True)" t-as="input_vat">
+                                <t
+                                    t-set="accounts"
+                                    t-value="[row for row in tax_control if row['input_vat'] == input_vat]"
+                                />
+                                <tr t-if="accounts" class="esn-heading">
+                                    <td colspan="4">
+                                        <span t-if="input_vat">Check Expenses</span>
+                                        <span t-else="">Check Sales</span>
+                                    </td>
+                                </tr>
+                                <tr t-foreach="accounts" t-as="row">
+                                    <td t-out="row['label']" />
+                                    <td
+                                        class="esn-amount"
+                                        t-out="amount(row['booked'])"
+                                    />
+                                    <td class="esn-amount">
+                                        <t
+                                            t-if="row['expected'] is not None"
+                                            t-out="amount(row['expected'])"
+                                        />
+                                        <span t-else="">Unassignable</span>
+                                    </td>
+                                    <td class="esn-amount">
+                                        <t
+                                            t-if="row['difference'] is not None"
+                                            t-out="amount(row['difference'])"
+                                        />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <t t-foreach="report['sections']" t-as="section">
+                            <h3 t-out="section['label']" />
+                            <table class="esn-documents">
+                                <colgroup>
+                                    <col style="width: 18%;" />
+                                    <col style="width: 12%;" />
+                                    <col style="width: 12%;" />
+                                    <col style="width: 22%;" />
+                                    <col style="width: 13%;" />
+                                    <col style="width: 12%;" />
+                                    <col style="width: 11%;" />
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th>Document</th>
+                                        <th>Date</th>
+                                        <th>Accounts</th>
+                                        <th>Description</th>
+                                        <th class="esn-amount">Tax Base</th>
+                                        <th class="esn-amount">VAT</th>
+                                        <th class="esn-amount">Diff.</th>
+                                    </tr>
+                                </thead>
+                                <tbody t-foreach="section['rates']" t-as="rate">
+                                    <tr class="fw-bold">
+                                        <td colspan="7">
+                                            <span
+                                                t-if="rate['rate']"
+                                                t-out="rate['rate']"
+                                            />
+                                            <span t-else="">Without Tax Rate</span>
+                                        </td>
+                                    </tr>
+                                    <tr t-foreach="rate['rows']" t-as="row">
+                                        <td>
+                                            <div
+                                                class="esn-clip"
+                                                t-out="row['move_name']"
+                                            />
+                                        </td>
+                                        <td>
+                                            <div
+                                                class="esn-clip"
+                                                t-out="row['date']"
+                                                t-options="{'widget': 'date'}"
+                                            />
+                                        </td>
+                                        <td>
+                                            <div
+                                                class="esn-clip"
+                                                t-out="row['account_codes']"
+                                            />
+                                        </td>
+                                        <td>
+                                            <div
+                                                class="esn-clip"
+                                                t-out="row['label']"
+                                            />
+                                        </td>
+                                        <td
+                                            t-foreach="report['amount_columns']"
+                                            t-as="column"
+                                            class="esn-amount"
+                                        >
+                                            <span
+                                                t-if="row[column] is not None and (column != 'difference' or row[column])"
+                                                t-out="amount(row[column])"
+                                            />
+                                        </td>
+                                    </tr>
+                                    <tr class="esn-total">
+                                        <td colspan="4">Subtotal</td>
+                                        <td
+                                            t-foreach="report['amount_columns']"
+                                            t-as="column"
+                                            class="esn-amount"
+                                        >
+                                            <span
+                                                t-if="rate['subtotal'][column] is not None and (column != 'difference' or rate['subtotal'][column])"
+                                                t-out="amount(rate['subtotal'][column])"
+                                            />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody class="fw-bold">
+                                    <tr class="esn-total">
+                                        <td colspan="4">Tax Code Total</td>
+                                        <td
+                                            t-foreach="report['amount_columns']"
+                                            t-as="column"
+                                            class="esn-amount"
+                                        >
+                                            <span
+                                                t-if="section['total'][column] is not None and (column != 'difference' or section['total'][column])"
+                                                t-out="amount(section['total'][column])"
+                                            />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

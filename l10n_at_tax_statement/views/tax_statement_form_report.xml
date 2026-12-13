@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 ffriedolin. License AGPL-3.0 or later. -->
+<odoo>
+    <record id="paperformat_tax_statement_form" model="report.paperformat">
+        <field name="name">VAT Statement in Form U30 Layout</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">30</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">9</field>
+        <field name="margin_right">9</field>
+        <field name="header_spacing">12</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="action_tax_statement_form_report" model="ir.actions.report">
+        <field name="name">VAT Statement in Form U30 Layout</field>
+        <field name="model">l10n.at.tax.statement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field
+            name="report_name"
+        >l10n_at_tax_statement.tax_statement_form_report</field>
+        <field name="print_report_name">object._u30_form_filename()</field>
+        <field name="binding_model_id" eval="False" />
+        <field name="paperformat_id" ref="paperformat_tax_statement_form" />
+    </record>
+    <template id="tax_statement_form_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="statement">
+                <t t-set="form" t-value="statement._get_u30_form_data()" />
+                <t
+                    t-set="amount"
+                    t-value="statement._get_tax_detail_amount_formatter()"
+                />
+                <div
+                    class="header"
+                    style="font-size: 8pt; border-bottom: 1px solid #777;"
+                >
+                    <table style="width: 100%;">
+                        <tr>
+                            <td>
+                                <strong t-field="statement.company_id.name" />
+                            </td>
+                            <td class="text-center">
+                                <span t-field="statement.date_from" /> –
+                                <span t-field="statement.date_to" />
+                            </td>
+                            <td class="text-end" t-if="report_type == 'pdf'">
+                                Page <span class="page" /> / <span class="topage" />
+                            </td>
+                        </tr>
+                    </table>
+                    <div>Amounts in <span t-field="statement.currency_id.name" /></div>
+                </div>
+                <div
+                    class="article"
+                    t-att-data-oe-model="statement._name"
+                    t-att-data-oe-id="statement.id"
+                    t-att-data-oe-lang="statement.env.context.get('lang')"
+                >
+                    <style>
+                        .u30 { font-size: 8.5pt; }
+                        .u30 table { width: 100%; border-collapse: collapse; table-layout: fixed; border: none !important; }
+                        .u30 table th, .u30 table td { padding: 0.5mm 1mm; vertical-align: top; border: none !important; border-bottom: 1px solid #ddd !important; }
+                        .u30 th { background: #eee; }
+                        .u30 .u30-amount { text-align: right; white-space: nowrap; }
+                        .u30 .u30-code { font-weight: bold; white-space: nowrap; }
+                        .u30 .u30-heading td { font-style: italic; padding-top: 1.5mm; }
+                        .u30 .u30-subtotal td { font-weight: bold; border-top: 1px solid #777 !important; }
+                        .u30 thead { display: table-header-group; }
+                        .u30 tr { page-break-inside: avoid; }
+                        .u30 h2 { font-size: 14pt; }
+                        .u30 h3 { font-size: 10pt; margin: 4mm 0 1mm; page-break-after: avoid; }
+                        .u30 table.u30-facts td { border: none !important; padding: 0.3mm 1mm 0.3mm 0; }
+                        .u30 .u30-payable td { font-weight: bold; font-size: 10pt; border-top: 2px solid #333 !important; border-bottom: 2px solid #333 !important; }
+                    </style>
+                    <div class="page u30">
+                        <h2>VAT Statement (U30)</h2>
+                        <table class="u30-facts">
+                            <colgroup>
+                                <col style="width: 25%;" />
+                                <col style="width: 75%;" />
+                            </colgroup>
+                            <tr>
+                                <td>Tax Number</td>
+                                <td>
+                                    <span
+                                        t-field="statement.company_id.l10n_at_fastnr"
+                                    />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Period</td>
+                                <td>
+                                    <span t-field="statement.period" />:
+                                    <span t-field="statement.date_from" /> –
+                                    <span t-field="statement.date_to" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Due Date</td>
+                                <td>
+                                    <span t-field="statement.due_date" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Status</td>
+                                <td>
+                                    <span t-field="statement.state" />
+                                    <span t-if="statement.is_submitted">
+                                        – Submitted
+                                    </span>
+                                    <span t-if="statement.is_correction">
+                                        – Correction
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr
+                                t-if="statement.apply_credit or statement.send_receipts"
+                            >
+                                <td>Options</td>
+                                <td>
+                                    <span t-if="statement.apply_credit">ARE</span>
+                                    <span t-if="statement.send_receipts">REPO</span>
+                                </td>
+                            </tr>
+                        </table>
+                        <p t-if="statement.state == 'draft'" class="mt-2">
+                            <strong>
+                                Draft: the amounts reflect the postings at the time
+                                of printing.
+                            </strong>
+                        </p>
+                        <t t-foreach="form['sections']" t-as="section">
+                            <h3 t-out="section['title']" />
+                            <table>
+                                <colgroup>
+                                    <col style="width: 9%;" />
+                                    <col style="width: 61%;" />
+                                    <col style="width: 15%;" />
+                                    <col style="width: 15%;" />
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th>KZ</th>
+                                        <th>Description</th>
+                                        <th class="u30-amount">Tax Base</th>
+                                        <th class="u30-amount">VAT</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="section['rows']" t-as="row">
+                                        <tr
+                                            t-if="row['type'] == 'heading'"
+                                            class="u30-heading"
+                                        >
+                                            <td />
+                                            <td colspan="3" t-out="row['label']" />
+                                        </tr>
+                                        <tr
+                                            t-else=""
+                                            t-att-class="'u30-subtotal' if row['type'] == 'subtotal' else None"
+                                        >
+                                            <td class="u30-code">
+                                                <t
+                                                    t-if="row.get('code')"
+                                                    t-out="row['code']"
+                                                />
+                                            </td>
+                                            <td t-out="row['label']" />
+                                            <td class="u30-amount">
+                                                <t
+                                                    t-if="row.get('base') is not None"
+                                                    t-out="amount(row['base'])"
+                                                />
+                                            </td>
+                                            <td class="u30-amount">
+                                                <t
+                                                    t-if="row.get('tax') is not None"
+                                                    t-out="amount(row['tax'])"
+                                                />
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                        <table class="mt-3">
+                            <colgroup>
+                                <col style="width: 9%;" />
+                                <col style="width: 76%;" />
+                                <col style="width: 15%;" />
+                            </colgroup>
+                            <tbody>
+                                <tr class="u30-payable">
+                                    <td class="u30-code">095</td>
+                                    <td>
+                                        Advance payment (+) or credit (-), calculated
+                                    </td>
+                                    <td
+                                        class="u30-amount"
+                                        t-out="amount(form['payable'])"
+                                    />
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="mt-3 text-muted">
+                            Control printout. FinanzOnline calculates KZ095 and the VAT
+                            per tax rate; the return filed there is authoritative.
+                        </p>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
