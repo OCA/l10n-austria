@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Invoice
+    xmlns="http://www.ebinterface.at/schema/6p0/"
+    GeneratingSystem="Test Fixture"
+    DocumentType="Invoice"
+    InvoiceCurrency="EUR"
+    Language="de"
+>
+    <InvoiceNumber>TEST-60-001</InvoiceNumber>
+    <InvoiceDate>2025-01-08</InvoiceDate>
+    <Delivery>
+        <Date>2025-01-07</Date>
+    </Delivery>
+    <Biller>
+        <VATIdentificationNumber>ATU12345675</VATIdentificationNumber>
+        <Address>
+            <Name>Testlieferant Fliederwerk</Name>
+            <Street>Fiktivgasse 10</Street>
+            <Town>Testort</Town>
+            <ZIP>1000</ZIP>
+            <Country CountryCode="AT">Austria</Country>
+            <Email>lieferant@example.invalid</Email>
+        </Address>
+    </Biller>
+    <InvoiceRecipient>
+        <VATIdentificationNumber>ATU23456784</VATIdentificationNumber>
+        <Address>
+            <Name>Testkunde Wolkenwerk</Name>
+            <Street>Mustergasse 20</Street>
+            <Town>Testort</Town>
+            <ZIP>1000</ZIP>
+            <Country CountryCode="AT">Austria</Country>
+        </Address>
+    </InvoiceRecipient>
+    <Details>
+        <ItemList>
+            <ListLineItem>
+                <Description>Testwartung</Description>
+                <Quantity Unit="C62">2</Quantity>
+                <UnitPrice BaseQuantity="2">80.00</UnitPrice>
+                <ReductionAndSurchargeListLineItemDetails>
+                    <ReductionListLineItem>
+                        <BaseAmount>80.00</BaseAmount>
+                        <Percentage>25.00</Percentage>
+                        <Amount>20.00</Amount>
+                    </ReductionListLineItem>
+                </ReductionAndSurchargeListLineItemDetails>
+                <TaxItem>
+                    <TaxableAmount>60.00</TaxableAmount>
+                    <TaxPercent TaxCategoryCode="S">20.00</TaxPercent>
+                    <TaxAmount>12.00</TaxAmount>
+                </TaxItem>
+                <LineItemAmount>60.00</LineItemAmount>
+            </ListLineItem>
+        </ItemList>
+    </Details>
+    <Tax>
+        <TaxItem>
+            <TaxableAmount>60.00</TaxableAmount>
+            <TaxPercent TaxCategoryCode="S">20.00</TaxPercent>
+            <TaxAmount>12.00</TaxAmount>
+        </TaxItem>
+    </Tax>
+    <TotalGrossAmount>72.00</TotalGrossAmount>
+    <PayableAmount>72.00</PayableAmount>
+    <PaymentMethod>
+        <UniversalBankTransaction>
+            <BeneficiaryAccount>
+                <BIC>TESTATWW</BIC>
+                <IBAN>AT611904300234573201</IBAN>
+                <BankAccountOwner>Testlieferant Fliederwerk</BankAccountOwner>
+            </BeneficiaryAccount>
+            <PaymentReference>TEST-60-001</PaymentReference>
+        </UniversalBankTransaction>
+    </PaymentMethod>
+    <PaymentConditions>
+        <DueDate>2025-02-07</DueDate>
+    </PaymentConditions>
+</Invoice>
