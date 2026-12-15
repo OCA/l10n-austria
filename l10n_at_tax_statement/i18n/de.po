@@ -1,0 +1,1360 @@
+# Copyright 2026 ffriedolin
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+# Translation of Odoo Server.
+# Module: l10n_at_tax_statement
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.constraint,message:l10n_at_tax_statement.constraint_l10n_at_tax_statement_company_kind_period_unique
+msgid "A statement already exists for this company, type and period."
+msgstr "Für diese Firma, Meldungsart und diesen Zeitraum gibt es bereits eine Erklärung."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "A statement field contains unsupported characters."
+msgstr "Ein Feld der Erklärung enthält unzulässige Zeichen."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "ARE is unavailable for VAT corrections."
+msgstr "ARE ist bei UVA-Berichtigungen unzulässig."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Acquisition bases must equal KZ070 - KZ071."
+msgstr "Die Summe der steuerpflichtigen Erwerbe muss KZ070 − KZ071 entsprechen."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_line__amount
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_report
+msgid "Amount"
+msgstr "Betrag"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__apply_credit
+msgid "Apply Credit to Other Taxes (ARE)"
+msgstr "Überschuss zur Abdeckung anderer Abgaben verwenden (ARE)"
+
+#. module: l10n_at_tax_statement
+#: model:ir.module.module,shortdesc:base.module_l10n_at_tax_statement
+msgid "Austria - VAT Statement (U30)"
+msgstr "Österreich – Umsatzsteuervoranmeldung (U30)"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model,name:l10n_at_tax_statement.model_l10n_at_tax_statement
+#: model:ir.actions.report,name:l10n_at_tax_statement.action_tax_statement_legacy_report
+#: model:ir.actions.server,name:l10n_at_tax_statement.action_print_tax_statement
+msgid "Austrian Tax Statement"
+msgstr "Österreichische Steuererklärung"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model,name:l10n_at_tax_statement.model_l10n_at_tax_statement_line
+msgid "Austrian Tax Statement Line"
+msgstr "Zeile der österreichischen Steuererklärung"
+
+#. module: l10n_at_tax_statement
+#: model:ir.rule,name:l10n_at_tax_statement.tax_statement_line_company_rule
+msgid "Austrian tax statement lines by company"
+msgstr "Österreichische Steuererklärungszeilen je Firma"
+
+#. module: l10n_at_tax_statement
+#: model:ir.rule,name:l10n_at_tax_statement.tax_statement_company_rule
+msgid "Austrian tax statements by company"
+msgstr "Österreichische Steuererklärungen je Firma"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+msgid "Booked from %(statement)s."
+msgstr "Gebucht aus %(statement)s."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "Complete"
+msgstr "Abschließen"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Complete the statement before downloading it."
+msgstr "Schließen Sie die Erklärung vor dem Download ab."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields.selection,name:l10n_at_tax_statement.selection__l10n_at_tax_statement__state__done
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__is_correction
+msgid "Correction"
+msgstr "Berichtigung"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__currency_id
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_line__currency_id
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__currency_id
+msgid "Currency"
+msgstr "Währung"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "Download XML"
+msgstr "XML herunterladen"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields.selection,name:l10n_at_tax_statement.selection__l10n_at_tax_statement__state__draft
+msgid "Draft"
+msgstr "Entwurf"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Enter VST and KZ020 together."
+msgstr "Geben Sie VST und KZ020 gemeinsam an."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Enter a valid VST exemption reference."
+msgstr "Geben Sie eine gültige Befreiungsziffer (VST) ein."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/res_company.py:0
+msgid "Enter a valid nine-digit FinanzOnline tax number."
+msgstr "Geben Sie eine gültige neunstellige FinanzOnline-Steuernummer ein."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Enter the first day of the period."
+msgstr "Geben Sie den ersten Tag des Zeitraums ein."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__exemption_code
+msgid "Exemption Reference (VST)"
+msgstr "Befreiungsziffer (VST)"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.res_config_settings_view_form
+msgid "FinanzOnline"
+msgstr "FinanzOnline"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_company__l10n_at_customer_info
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_config_settings__l10n_at_customer_info
+msgid "FinanzOnline Customer Reference"
+msgstr "FinanzOnline-Kundeninfo"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_company__l10n_at_submitter_fastnr
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_config_settings__l10n_at_submitter_fastnr
+msgid "FinanzOnline Submitter Tax Number"
+msgstr "FinanzOnline-Steuernummer des Übermittlers"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_company__l10n_at_fastnr
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_config_settings__l10n_at_fastnr
+msgid "FinanzOnline Tax Number"
+msgstr "FinanzOnline-Steuernummer"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+#, python-format
+msgid "FinanzOnline XML validation failed: %s"
+msgstr "XML-Prüfung für FinanzOnline fehlgeschlagen: %s"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_line__move_line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "Journal Items"
+msgstr "Buchungszeilen"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+#, python-format
+msgid "KZ%(credit)s requires KZ%(due)s and may not exceed it."
+msgstr "KZ%(credit)s setzt KZ%(due)s voraus und darf den Betrag dieser Kennzahl nicht überschreiten."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "KZ000 is required even for a zero return."
+msgstr "KZ000 ist auch bei einer Nullmeldung erforderlich."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "KZ065 and KZ071 require KZ070."
+msgstr "KZ065 und KZ071 setzen KZ070 voraus."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "KZ071 may not exceed KZ070."
+msgstr "KZ071 darf KZ070 nicht übersteigen."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "KZ124 and KZ125 apply from July 2026."
+msgstr "KZ124 und KZ125 gelten ab Juli 2026."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__kind
+msgid "Kind"
+msgstr "Meldungsart"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.res_config_settings_view_form
+msgid "Leave empty for self-filing."
+msgstr "Bei eigener Einreichung leer lassen."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__line_ids
+msgid "Line"
+msgstr "Zeilen"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+#, python-format
+msgid "Missing Austrian tax tags for %s."
+msgstr "Österreichische Steuer-Tags für %s fehlen."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields.selection,name:l10n_at_tax_statement.selection__l10n_at_tax_statement__period__month
+msgid "Month"
+msgstr "Monat"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Only draft statements can be completed."
+msgstr "Nur Entwürfe können abgeschlossen werden."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__package_number
+msgid "Package Number"
+msgstr "Paketnummer"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.constraint,message:l10n_at_tax_statement.constraint_l10n_at_tax_statement_numbers_range
+msgid "Package and record numbers must be between 1 and 999999999."
+msgstr "Paket- und Satznummer müssen zwischen 1 und 999999999 liegen."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__period
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "Period"
+msgstr "Zeitraum"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__date_to
+msgid "Period End"
+msgstr "Zeitraumende"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__date_from
+msgid "Period Start"
+msgstr "Zeitraumbeginn"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields.selection,name:l10n_at_tax_statement.selection__l10n_at_tax_statement__period__quarter
+msgid "Quarter"
+msgstr "Quartal"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__send_receipts
+msgid "Receipts Sent by Post (REPO)"
+msgstr "Belege per Post übermittelt (REPO)"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__record_number
+msgid "Record Number"
+msgstr "Satznummer"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "Reopen"
+msgstr "Erneut öffnen"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Reopen the statement before deleting it."
+msgstr "Öffnen Sie die Erklärung erneut, bevor Sie sie löschen."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Reopen the statement before editing it."
+msgstr "Öffnen Sie die Erklärung erneut, bevor Sie sie bearbeiten."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Sales bases must match taxable turnover less exemptions."
+msgstr "Die Summe der zu versteuernden Umsätze muss KZ000 + KZ001 − KZ021 abzüglich der steuerfreien Umsätze entsprechen."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Select an Austrian company using EUR."
+msgstr "Wählen Sie eine österreichische Firma mit Buchführung in EUR."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Set the FinanzOnline tax number in Settings."
+msgstr "Hinterlegen Sie die FinanzOnline-Steuernummer in den Einstellungen."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__state
+msgid "State"
+msgstr "Status"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_line__statement_id
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__statement_id
+msgid "Statement"
+msgstr "Erklärung"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_line__code
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_report
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__code
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Tax Code"
+msgstr "Kennzahl"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Tax-exempt sales exceed taxable turnover."
+msgstr "Die steuerfreien Umsätze sind höher als die steuerbaren Umsätze."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "The VAT period is outside the filing years."
+msgstr "Der UVA-Zeitraum liegt außerhalb der zulässigen Jahre."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "The current reporting period is still open."
+msgstr "Der Meldezeitraum ist noch nicht abgelaufen."
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Total Deductible Input VAT (-)"
+msgstr "Summe Vorsteuer (-)"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Total VAT Due (+)"
+msgstr "Summe Steuerschuld (+)"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields.selection,name:l10n_at_tax_statement.selection__l10n_at_tax_statement__kind__u30
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "VAT Statement (U30)"
+msgstr "Umsatzsteuervoranmeldung (U30)"
+
+#. module: l10n_at_tax_statement
+#: model:ir.actions.act_window,name:l10n_at_tax_statement.action_tax_statement
+#: model:ir.ui.menu,name:l10n_at_tax_statement.menu_tax_statement
+msgid "VAT Statements (U30)"
+msgstr "Umsatzsteuervoranmeldungen (U30)"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__xml_file
+msgid "Xml File"
+msgstr "XML-Datei"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__has_submission
+msgid "Previously Submitted"
+msgstr "Bereits übermittelt"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__is_submitted
+msgid "Current XML Submitted"
+msgstr "Aktuelle XML-Datei übermittelt"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "Mark as Submitted"
+msgstr "Als übermittelt markieren"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Keep the period and correction status of a submitted statement."
+msgstr "Zeitraum und Berichtigungsstatus einer bereits übermittelten Meldung müssen erhalten bleiben."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "A submitted statement cannot be deleted."
+msgstr "Eine übermittelte Meldung kann nicht gelöscht werden."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "The same base is tagged for KZ076 and KZ077 on these documents: %s"
+msgstr "Auf diesen Belegen ist dieselbe Bemessungsgrundlage mit KZ076 und KZ077 gekennzeichnet: %s"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "This period overlaps a completed or submitted statement."
+msgstr "Dieser Zeitraum überschneidet sich mit einer abgeschlossenen oder übermittelten Meldung."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Complete the statement before marking it as submitted."
+msgstr "Schließen Sie die Meldung ab, bevor Sie sie als übermittelt markieren."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+#, python-format
+msgid "The tax detail total for %(code)s (%(detail)s) differs from the VAT statement amount (%(statement)s)."
+msgstr "Bei %(code)s weicht die Summe im Einzelsteuernachweis (%(detail)s) vom UVA-Betrag (%(statement)s) ab."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__account_codes
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Accounts"
+msgstr "Konten"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model,name:l10n_at_tax_statement.model_l10n_at_tax_statement_detail
+msgid "Austrian Tax Statement Detail"
+msgstr "Einzelsteuernachweiszeile"
+
+#. module: l10n_at_tax_statement
+#: model:ir.rule,name:l10n_at_tax_statement.tax_statement_detail_company_rule
+msgid "Austrian tax statement details by company"
+msgstr "Österreichische Einzelsteuernachweiszeilen nach Firma"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Complete the VAT statement to download its tax detail PDF."
+msgstr "Schließen Sie die UVA ab, um den Einzelsteuernachweis herunterzuladen."
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__date
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Date"
+msgstr "Datum"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__label
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "Description"
+msgstr "Text"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__move_id
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Document"
+msgstr "Beleg"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__move_name
+msgid "Document Number"
+msgstr "Belegnummer"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "Download Tax Detail Report"
+msgstr "Einzelsteuernachweis herunterladen"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__has_tax_amount
+msgid "Has Tax Amount"
+msgstr "Steuerbetrag vorhanden"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Page"
+msgstr "Seite"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "Preview Tax Detail Report"
+msgstr "Vorschau Einzelsteuernachweis"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Select statements of the same type to print."
+msgstr "Wählen Sie zum Drucken Meldungen derselben Art aus."
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Subtotal"
+msgstr "Zwischensumme"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__tax_amount
+msgid "Tax Amount"
+msgstr "Steuerbetrag"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__base_amount
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "Tax Base"
+msgstr "Bemessungsgrundlage"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Tax Code Total"
+msgstr "Summe Kennzahl"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__detail_date
+msgid "Tax Detail Date"
+msgstr "Datum des Einzelsteuernachweises"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__detail_filename
+msgid "Tax Detail Filename"
+msgstr "Dateiname des Einzelsteuernachweises"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__detail_file
+msgid "Tax Detail PDF"
+msgstr "Einzelsteuernachweis (PDF)"
+
+#. module: l10n_at_tax_statement
+#: model:ir.actions.report,name:l10n_at_tax_statement.action_tax_statement_report
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Tax Detail Report"
+msgstr "Einzelsteuernachweis"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__detail_ids
+msgid "Tax Details"
+msgstr "Einzelsteuernachweiszeilen"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "Tax Number"
+msgstr "Steuernummer"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__rate
+msgid "Tax Rate"
+msgstr "Steuersatz"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "The tax detail report could not be rendered as a PDF."
+msgstr "Der Einzelsteuernachweis konnte nicht als PDF erstellt werden."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "This statement has no tax detail report."
+msgstr "Zu dieser Meldung liegt kein Einzelsteuernachweis vor."
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "VAT Statement Overview"
+msgstr "Übersicht der UVA-Kennzahlen"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Without Tax Rate"
+msgstr "Ohne Steuersatz"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+msgid "A VAT account in this settlement no longer exists."
+msgstr "Ein Steuerkonto dieser UVA existiert nicht mehr."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Acquisitions deemed taxed under Art. 25(2)"
+msgstr "Nach Art. 25 Abs. 2 als besteuert geltende Erwerbe"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Acquisitions taxed in the destination country"
+msgstr "Im Bestimmungsland besteuerte Erwerbe"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Additional tax rate 10%"
+msgstr "Zusatzsteuersatz 10 %"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Additional tax rate 7%"
+msgstr "Zusatzsteuersatz 7 %"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "Amounts in"
+msgstr "Beträge in"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "Book VAT Settlement"
+msgstr "Zahllast buchen"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Booked VAT"
+msgstr "Gebuchte Steuer"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__can_book_settlement
+msgid "Can Book VAT Settlement"
+msgstr "Zahllastbuchung möglich"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "Complete a VAT statement before booking its settlement."
+msgstr "Schließen Sie die UVA ab, bevor Sie die Zahllast buchen."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Contract processing for exports"
+msgstr "Lohnveredelung für die Ausfuhr"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Exempt intra-Community acquisitions"
+msgstr "Steuerfreie innergemeinschaftliche Erwerbe"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Exempt real estate sales"
+msgstr "Steuerfreie Grundstücksumsätze"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Export deliveries"
+msgstr "Ausfuhrlieferungen"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement_detail__has_base_amount
+msgid "Has Base Amount"
+msgstr "Bemessungsgrundlage vorhanden"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Import VAT charged to the tax account"
+msgstr "Auf dem Abgabenkonto verbuchte Einfuhrumsatzsteuer"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Import VAT paid"
+msgstr "Entrichtete Einfuhrumsatzsteuer"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Input VAT (excluding amounts reported separately)"
+msgstr "Vorsteuern (ohne die gesondert anzuführenden)"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Input VAT adjustment under § 12"
+msgstr "Vorsteuerberichtigung nach § 12"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Input VAT adjustment under § 16"
+msgstr "Vorsteuerberichtigung nach § 16"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Input VAT on intra-Community acquisitions"
+msgstr "Vorsteuern aus innergemeinschaftlichen Erwerben"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Input VAT on intra-Community supplies of new vehicles"
+msgstr "Vorsteuern aus innergemeinschaftlichen Lieferungen neuer Fahrzeuge"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Input VAT on reverse charge for construction services"
+msgstr "Vorsteuern aus der Steuerschuld für Bauleistungen"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Input VAT on reverse charge under § 19(1), (1c), (1e) or Art. 25"
+msgstr "Vorsteuern nach § 19 Abs. 1, 1c, 1e oder Art. 25"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Input VAT on reverse charge under § 19(1b)"
+msgstr "Vorsteuern aus der Steuerschuld nach § 19 Abs. 1b"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Input VAT on reverse charge under § 19(1d)"
+msgstr "Vorsteuern aus der Steuerschuld nach § 19 Abs. 1d"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Intra-Community acquisitions at 10%"
+msgstr "Innergemeinschaftliche Erwerbe zu 10 %"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Intra-Community acquisitions at 13%"
+msgstr "Innergemeinschaftliche Erwerbe zu 13 %"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Intra-Community acquisitions at 19%"
+msgstr "Innergemeinschaftliche Erwerbe zu 19 %"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Intra-Community acquisitions at 20%"
+msgstr "Innergemeinschaftliche Erwerbe zu 20 %"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Intra-Community acquisitions at 4.9%"
+msgstr "Innergemeinschaftliche Erwerbe zu 4,9 %"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Intra-Community supplies"
+msgstr "Innergemeinschaftliche Lieferungen"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Intra-Community supplies of new vehicles"
+msgstr "Innergemeinschaftliche Lieferungen neuer Fahrzeuge"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Non-deductible input VAT"
+msgstr "Nicht abzugsfähige Vorsteuern"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Other adjustments"
+msgstr "Sonstige Berichtigungen"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Other exemptions with input tax deduction"
+msgstr "Sonstige Steuerbefreiungen mit Vorsteuerabzug"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Other exemptions without input tax deduction"
+msgstr "Sonstige Steuerbefreiungen ohne Vorsteuerabzug"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Own consumption"
+msgstr "Eigenverbrauch"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Reduced rate 10%"
+msgstr "Ermäßigter Steuersatz 10 %"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Reduced rate 13%"
+msgstr "Ermäßigter Steuersatz 13 %"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Reduced rate 4.9%"
+msgstr "Ermäßigter Steuersatz 4,9 %"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+#, python-format
+msgid "Reversal of %(statement)s"
+msgstr "Storno zu %(statement)s"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Reverse charge on construction services"
+msgstr "Steuerschuld bei Bauleistungen"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Reverse charge under § 19(1), (1c), (1e) or Art. 25"
+msgstr "Steuerschuld nach § 19 Abs. 1, 1c, 1e oder Art. 25"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Reverse charge under § 19(1b)"
+msgstr "Steuerschuld nach § 19 Abs. 1b"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Reverse charge under § 19(1d)"
+msgstr "Steuerschuld nach § 19 Abs. 1d"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/res_company.py:0
+msgid "Select a balance sheet account for VAT settlement."
+msgstr "Wählen Sie ein Bilanzkonto als Zahllastkonto aus."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/res_company.py:0
+msgid "Select a miscellaneous journal for this company."
+msgstr "Wählen Sie ein sonstiges Journal dieser Firma aus."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+#, python-format
+msgid "Set a VAT rounding account to book the difference of %(amount)s."
+msgstr "Hinterlegen Sie ein Rundungskonto, um die Differenz von %(amount)s zu buchen."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+msgid "Set a VAT settlement account and journal in Settings."
+msgstr "Hinterlegen Sie in den Einstellungen ein Zahllastkonto und ein Journal."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Small business exemption"
+msgstr "Kleinunternehmerbefreiung"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Special rate 19%"
+msgstr "Sondersteuersatz 19 %"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Standard rate 20%"
+msgstr "Normalsteuersatz 20 %"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Supplies subject to reverse charge"
+msgstr "Umsätze mit Übergang der Steuerschuld"
+
+#. module: l10n_at_tax_statement
+#: model:report.paperformat,name:l10n_at_tax_statement.paperformat_tax_detail_report
+msgid "Tax Detail Report (A4 Portrait)"
+msgstr "Einzelsteuernachweis (A4 hoch)"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+#, python-format
+msgid "The VAT difference of %(amount)s exceeds the limit of %(limit)s."
+msgstr "Die Steuerdifferenz von %(amount)s überschreitet die Grenze von %(limit)s."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+msgid "The VAT settlement entry must be posted and unreversed."
+msgstr "Die Zahllastbuchung muss gebucht und unstorniert sein."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+msgid "There are no VAT amounts to settle."
+msgstr "Für diese UVA gibt es keine umzubuchenden Beträge."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement.py:0
+msgid "This VAT statement already has a settlement entry."
+msgstr "Für diese UVA wurde die Zahllast bereits gebucht."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+msgid "This statement has no VAT settlement entry."
+msgstr "Zu dieser Meldung liegt keine Zahllastbuchung vor."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Total intra-Community acquisitions"
+msgstr "Gesamtbetrag der innergemeinschaftlichen Erwerbe"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "Total supplies and services"
+msgstr "Gesamtbetrag der Lieferungen und sonstigen Leistungen"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+msgid "Use separate accounts for VAT, settlement and rounding."
+msgstr "Verwenden Sie getrennte Konten für Steuer, Zahllast und Rundung."
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "VAT"
+msgstr "Steuer"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "VAT Difference"
+msgstr "Differenz"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+#, python-format
+msgid "VAT Payable %(statement)s"
+msgstr "Zahllast %(statement)s"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+#, python-format
+msgid "VAT Rounding %(statement)s"
+msgstr "Rundung %(statement)s"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_company__l10n_at_settlement_rounding_account_id
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_config_settings__l10n_at_settlement_rounding_account_id
+msgid "VAT Rounding Account"
+msgstr "Konto für Rundungsdifferenzen"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_company__l10n_at_settlement_account_id
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_config_settings__l10n_at_settlement_account_id
+msgid "VAT Settlement Account"
+msgstr "Zahllastkonto"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__settlement_move_id
+msgid "VAT Settlement Entry"
+msgstr "Zahllastbuchung"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_company__l10n_at_settlement_journal_id
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_res_config_settings__l10n_at_settlement_journal_id
+msgid "VAT Settlement Journal"
+msgstr "Journal für die Zahllastbuchung"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__settlement_snapshot
+msgid "VAT Settlement Snapshot"
+msgstr "UVA-Buchungsstand"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_settlement.py:0
+#, python-format
+msgid "VAT Statement %(period)s"
+msgstr "UVA %(period)s"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_detail.py:0
+msgid "VAT due under § 11, § 16 or Art. 7"
+msgstr "Steuerschuld nach § 11, § 16 oder Art. 7"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "<span>KZ017 and KZ018 differ from the goods supplies for the EC sales list:</span>"
+msgstr "<span>KZ017 und KZ018 weichen von den Warenlieferungen der ZM ab:</span>"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "<span>compared with</span>"
+msgstr "<span>gegenüber</span>"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "<span>draft entries are dated in this period and are not included.</span>"
+msgstr "<span>Buchungsentwürfe liegen in diesem Zeitraum und sind nicht enthalten.</span>"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "<span>revenue journal items without a tax tag are not included in any tax code. Total:</span>"
+msgstr "<span>Erlösbuchungszeilen ohne Steuerkennzeichen sind in keiner Kennzahl enthalten. Summe:</span>"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_review.py:0
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__draft_move_count
+msgid "Draft Entries"
+msgstr "Buchungsentwürfe"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__due_date
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "Due Date"
+msgstr "Fällig am"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__ec_sales_list_amount
+msgid "Goods Supplies for the EC Sales List"
+msgstr "Warenlieferungen laut ZM"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__has_ec_sales_list_difference
+msgid "Has Ec Sales List Difference"
+msgstr "Abweichung zur ZM"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__ec_supply_amount
+msgid "Intra-Community Supplies (KZ017, KZ018)"
+msgstr "Innergemeinschaftliche Lieferungen (KZ017, KZ018)"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_review.py:0
+msgid "Intra-Community Supplies Tagged for One Report Only"
+msgstr "Innergemeinschaftliche Lieferungen nur in UVA oder ZM"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__untagged_income_count
+msgid "Revenue Items Without Tax Tag"
+msgstr "Erlöszeilen ohne Steuerkennzeichen"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_review.py:0
+#: model:ir.model.fields,field_description:l10n_at_tax_statement.field_l10n_at_tax_statement__untagged_income_amount
+msgid "Revenue Without Tax Tag"
+msgstr "Erlöse ohne Steuerkennzeichen"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "Show"
+msgstr "Anzeigen"
+
+#. module: l10n_at_tax_statement
+#: model:ir.model.fields,help:l10n_at_tax_statement.field_l10n_at_tax_statement__due_date
+msgid "Statutory filing date, postponed to the next working day under § 108(3) BAO. For a VAT statement, the VAT payable is due on the same day."
+msgstr "Gesetzliche Abgabefrist, nach § 108 Abs. 3 BAO auf den nächsten Werktag verschoben. Bei der UVA ist auch die Zahllast an diesem Tag fällig."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "%(label)s (VST %(code)s)"
+msgstr "%(label)s (VST %(code)s)"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "<strong>\n                                Draft: the amounts reflect the postings at the time\n                                of printing.\n                            </strong>"
+msgstr "<strong>\n                                Entwurf: Die Beträge entsprechen den Buchungen zum Zeitpunkt\n                                des Drucks.\n                            </strong>"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "Acquisitions not to be taxed"
+msgstr "Nicht zu versteuernde Erwerbe"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "Advance payment (+) or credit (-), calculated"
+msgstr "Vorauszahlung (+) bzw. Überschuss (-), berechnet"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "Control printout. FinanzOnline calculates KZ095 and the VAT\n                            per tax rate; the return filed there is authoritative."
+msgstr "Kontrollausdruck. KZ095 und die Steuer je Steuersatz berechnet FinanzOnline;\n                            maßgeblich ist die dort eingebrachte Erklärung."
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "Input VAT"
+msgstr "Vorsteuer"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "Intra-Community acquisitions"
+msgstr "Innergemeinschaftliche Erwerbe"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "KZ"
+msgstr "KZ"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "Of which tax-exempt with input tax deduction"
+msgstr "Davon steuerfrei MIT Vorsteuerabzug"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "Of which tax-exempt without input tax deduction"
+msgstr "Davon steuerfrei OHNE Vorsteuerabzug"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "Of which taxable at"
+msgstr "Davon sind zu versteuern mit"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "Only VAT statements have a U30 form."
+msgstr "Nur Umsatzsteuervoranmeldungen haben ein Formular U30."
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "Options"
+msgstr "Optionen"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form
+msgid "Print U30 Form"
+msgstr "U30-Formular drucken"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "Status"
+msgstr "Status"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "Supplies, services and own consumption"
+msgstr "Lieferungen, sonstige Leistungen und Eigenverbrauch"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Total"
+msgstr "Summe"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "Total deductible input VAT"
+msgstr "Gesamtbetrag der abziehbaren Vorsteuer"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "Total taxable intra-Community acquisitions"
+msgstr "Gesamtbetrag der steuerpflichtigen innergemeinschaftlichen Erwerbe"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "Total taxable supplies, services and own consumption"
+msgstr "Gesamtbetrag der steuerpflichtigen Lieferungen, sonstigen Leistungen und Eigenverbrauch"
+
+#. module: l10n_at_tax_statement
+#: model:ir.actions.report,name:l10n_at_tax_statement.action_tax_statement_form_report
+#: model:report.paperformat,name:l10n_at_tax_statement.paperformat_tax_statement_form
+msgid "VAT Statement in Form U30 Layout"
+msgstr "UVA im Aufbau des Formulars U30"
+
+#. module: l10n_at_tax_statement
+#. odoo-python
+#: code:addons/l10n_at_tax_statement/models/tax_statement_form.py:0
+msgid "VAT due"
+msgstr "Steuerschuld"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "– Correction"
+msgstr "– Berichtigung"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "– Submitted"
+msgstr "– übermittelt"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report_header
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_statement_form_report
+msgid "Page <span class=\"page\"/> / <span class=\"topage\"/>"
+msgstr "Seite <span class=\"page\"/> / <span class=\"topage\"/>"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Account figures are unavailable for this statement."
+msgstr "Für diese Meldung liegen keine Kontodaten vor."
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Check Expenses"
+msgstr "Kontrolle Aufwände"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Check Sales"
+msgstr "Kontrolle Umsätze"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Control Account"
+msgstr "Sammelkonto"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Created on:"
+msgstr "vom"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Diff."
+msgstr "Diff."
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Difference"
+msgstr "Differenz"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "From:"
+msgstr "von:"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report_header
+msgid "Submitter:"
+msgstr "Einreichende Stelle:"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Summary Sheet"
+msgstr "Summenblatt"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Tax Account"
+msgstr "Steuerkonto"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report_header
+msgid "Tax No.:"
+msgstr "StNr:"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report_header
+msgid "Tax Office"
+msgstr "FA"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report_header
+msgid "Tax number missing"
+msgstr "Steuernummer fehlt"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "To:"
+msgstr "bis:"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "Unassignable"
+msgstr "nicht zuordenbar"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "VAT Control"
+msgstr "Steuerkontrolle"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "VAT Credit"
+msgstr "Gutschrift"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "VAT Payable"
+msgstr "Zahllast"
+
+#. module: l10n_at_tax_statement
+#: model_terms:ir.ui.view,arch_db:l10n_at_tax_statement.tax_detail_report
+msgid "VAT from Tax Base"
+msgstr "Steuer aus Bemessung"

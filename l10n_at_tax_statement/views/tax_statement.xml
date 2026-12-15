@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 ffriedolin. License AGPL-3.0 or later. -->
+<odoo>
+    <record id="tax_statement_list" model="ir.ui.view">
+        <field name="name">l10n.at.tax.statement.list</field>
+        <field name="model">l10n.at.tax.statement</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="period" />
+                <field name="date_from" />
+                <field name="date_to" />
+                <field name="has_submission" column_invisible="True" />
+                <field
+                    name="due_date"
+                    decoration-danger="not has_submission and due_date &lt; current_date"
+                />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+    <record id="tax_statement_form" model="ir.ui.view">
+        <field name="name">l10n.at.tax.statement.form</field>
+        <field name="model">l10n.at.tax.statement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_complete"
+                        type="object"
+                        string="Complete"
+                        class="oe_highlight"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_download"
+                        type="object"
+                        string="Download XML"
+                        class="oe_highlight"
+                        invisible="state != 'done'"
+                    />
+                    <button
+                        name="action_download_detail"
+                        type="object"
+                        string="Download Tax Detail Report"
+                        invisible="kind != 'u30' or state != 'done' or not detail_file"
+                    />
+                    <button
+                        name="action_print"
+                        type="object"
+                        string="Preview Tax Detail Report"
+                        invisible="kind != 'u30' or state != 'draft'"
+                    />
+                    <button
+                        name="action_print_u30_form"
+                        type="object"
+                        string="Print U30 Form"
+                        invisible="kind != 'u30'"
+                    />
+                    <button
+                        name="action_mark_submitted"
+                        type="object"
+                        string="Mark as Submitted"
+                        invisible="state != 'done' or is_submitted"
+                    />
+                    <button
+                        name="action_book_settlement"
+                        type="object"
+                        string="Book VAT Settlement"
+                        groups="account.group_account_user"
+                        invisible="not can_book_settlement"
+                    />
+                    <button
+                        name="action_reopen"
+                        type="object"
+                        string="Reopen"
+                        invisible="state != 'done'"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <field name="detail_file" invisible="1" />
+                    <field name="can_book_settlement" invisible="1" />
+                    <field name="settlement_move_id" invisible="1" />
+                    <field name="currency_id" invisible="1" />
+                    <field name="has_ec_sales_list_difference" invisible="1" />
+                    <div
+                        name="review_draft_moves"
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not draft_move_count"
+                    >
+                        <field name="draft_move_count" class="oe_inline me-1" />
+                        <span
+                        >draft entries are dated in this period and are not included.</span>
+                        <button
+                            name="action_view_draft_moves"
+                            type="object"
+                            string="Show"
+                            class="btn-link p-0 ms-2 align-baseline"
+                        />
+                    </div>
+                    <div
+                        name="review_untagged_income"
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not untagged_income_count"
+                    >
+                        <field name="untagged_income_count" class="oe_inline me-1" />
+                        <span
+                        >revenue journal items without a tax tag are not included in any tax code. Total:</span>
+                        <field name="untagged_income_amount" class="oe_inline ms-1" />
+                        <button
+                            name="action_view_untagged_income"
+                            type="object"
+                            string="Show"
+                            class="btn-link p-0 ms-2 align-baseline"
+                        />
+                    </div>
+                    <div
+                        name="review_ec_sales_list"
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not has_ec_sales_list_difference"
+                    >
+                        <span
+                        >KZ017 and KZ018 differ from the goods supplies for the EC sales list:</span>
+                        <field name="ec_supply_amount" class="oe_inline mx-1" />
+                        <span>compared with</span>
+                        <field name="ec_sales_list_amount" class="oe_inline ms-1" />
+                        <button
+                            name="action_view_ec_supply_difference"
+                            type="object"
+                            string="Show"
+                            class="btn-link p-0 ms-2 align-baseline"
+                        />
+                    </div>
+                    <group>
+                        <group>
+                            <field name="kind" invisible="1" />
+                            <field
+                                name="company_id"
+                                readonly="state == 'done' or has_submission"
+                                groups="base.group_multi_company"
+                            />
+                            <field
+                                name="period"
+                                readonly="state == 'done' or has_submission"
+                            />
+                            <field
+                                name="date_from"
+                                readonly="state == 'done' or has_submission"
+                            />
+                            <field name="date_to" />
+                            <field name="due_date" />
+                        </group>
+                        <group name="transmission">
+                            <field name="has_submission" readonly="1" />
+                            <field name="is_submitted" readonly="1" />
+                            <field name="package_number" readonly="state == 'done'" />
+                            <field name="record_number" readonly="state == 'done'" />
+                        </group>
+                    </group>
+                    <group invisible="kind != 'u30'">
+                        <field name="exemption_code" readonly="state == 'done'" />
+                        <field
+                            name="is_correction"
+                            readonly="state == 'done' or has_submission"
+                        />
+                        <field
+                            name="apply_credit"
+                            readonly="state == 'done' or has_submission"
+                        />
+                        <field name="send_receipts" readonly="state == 'done'" />
+                    </group>
+                    <field name="line_ids" readonly="1">
+                        <list>
+                            <field name="code" />
+                            <field name="currency_id" column_invisible="True" />
+                            <field name="amount" />
+                            <button
+                                name="action_journal_items"
+                                type="object"
+                                string="Journal Items"
+                                icon="fa-list"
+                            />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_tax_statement" model="ir.actions.act_window">
+        <field name="name">VAT Statements (U30)</field>
+        <field name="res_model">l10n.at.tax.statement</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', '=', 'u30')]</field>
+        <field name="context">{'default_kind': 'u30'}</field>
+    </record>
+    <menuitem
+        id="menu_tax_statement"
+        name="VAT Statements (U30)"
+        parent="account.menu_finance_reports"
+        action="action_tax_statement"
+        groups="account.group_account_user"
+    />
+</odoo>
