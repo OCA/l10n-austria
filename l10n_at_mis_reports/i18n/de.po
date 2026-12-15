@@ -1,0 +1,532 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#  * l10n_at_mis_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_umsatz
+msgid "1. Revenue"
+msgstr "1. Umsatzerlöse"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_h10
+msgid "10. Income from equity investments"
+msgstr "10. Erträge aus Beteiligungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_h11
+msgid "11. Income from other securities and loans held as fixed financial assets"
+msgstr "11. Erträge aus anderen Wertpapieren und Ausleihungen des Finanzanlagevermögens"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_h12
+msgid "12. Other interest and similar income"
+msgstr "12. Sonstige Zinsen und ähnliche Erträge"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_finanzabgang_zuschreibung
+msgid "13. Gains on disposals and reversals of impairment of financial assets and current securities"
+msgstr "13. Erträge aus dem Abgang von und der Zuschreibung zu Finanzanlagen und Wertpapieren des Umlaufvermögens"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_h14
+msgid "14. Expenses from financial assets and current securities"
+msgstr "14. Aufwendungen aus Finanzanlagen und Wertpapieren des Umlaufvermögens"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_h15
+msgid "15. Interest and similar expenses"
+msgstr "15. Zinsen und ähnliche Aufwendungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_finanzerfolg
+msgid "16. Financial result (subtotal of items 10 to 15)"
+msgstr "16. Finanzerfolg (Zwischensumme aus Z 10 bis 15)"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_ergebnis_vor_steuern
+msgid "17. Profit or loss before tax"
+msgstr "17. Ergebnis vor Steuern"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_ertragsteuern
+msgid "18. Taxes on income and profits"
+msgstr "18. Steuern vom Einkommen und vom Ertrag"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_ergebnis_nach_steuern
+msgid "19. Profit or loss after tax"
+msgstr "19. Ergebnis nach Steuern"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_bestand
+msgid "2. Changes in inventories of finished goods and work in progress, including unbilled services"
+msgstr "2. Veränderung des Bestands an fertigen und unfertigen Erzeugnissen sowie an noch nicht abrechenbaren Leistungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_sonstige_steuern
+msgid "20. Other taxes outside items 1 to 19"
+msgstr "20. Sonstige Steuern, soweit nicht in Z 1 bis 19 enthalten"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_jahresueberschuss
+msgid "21. Profit or loss for the financial year"
+msgstr "21. Jahresüberschuss / Jahresfehlbetrag"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_aufloesung_kapitalruecklagen
+msgid "22. Release of capital reserves"
+msgstr "22. Auflösung von Kapitalrücklagen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_aufloesung_gewinnruecklagen
+msgid "23. Release of retained earnings reserves"
+msgstr "23. Auflösung von Gewinnrücklagen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_zuweisung_gewinnruecklagen
+msgid "24. Allocation to retained earnings reserves"
+msgstr "24. Zuweisung zu Gewinnrücklagen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_eigenleistungen
+msgid "3. Other own work capitalised"
+msgstr "3. Andere aktivierte Eigenleistungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_h4
+msgid "4. Other operating income"
+msgstr "4. Sonstige betriebliche Erträge"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_h5
+msgid "5. Cost of materials and other purchased production services"
+msgstr "5. Aufwendungen für Material und sonstige bezogene Herstellungsleistungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_h6
+msgid "6. Staff costs"
+msgstr "6. Personalaufwand"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_h7
+msgid "7. Depreciation, amortisation and impairment"
+msgstr "7. Abschreibungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_h8
+msgid "8. Other operating expenses"
+msgstr "8. Sonstige betriebliche Aufwendungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_betriebserfolg
+msgid "9. Operating result (subtotal of items 1 to 8)"
+msgstr "9. Betriebserfolg (Zwischensumme aus Z 1 bis 8)"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_finanzaufwendungen_verbundene
+msgid "Expenses from affiliated companies"
+msgstr "Aufwendungen aus verbundenen Unternehmen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_beteiligungsertraege_verbundene
+msgid "Income from equity investments in affiliated companies"
+msgstr "Beteiligungserträge aus verbundenen Unternehmen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_wertpapierertraege_verbundene
+msgid "Income from securities and loans to affiliated companies"
+msgstr "Wertpapier- und Ausleihungserträge aus verbundenen Unternehmen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_zinsaufwendungen_verbundene
+msgid "Interest and similar expenses relating to affiliated companies"
+msgstr "Zinsen und ähnliche Aufwendungen betreffend verbundene Unternehmen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_zinsertraege_verbundene
+msgid "Interest and similar income from affiliated companies"
+msgstr "Zinsen und ähnliche Erträge aus verbundenen Unternehmen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_betriebliche_steuern
+msgid "Operating taxes"
+msgstr "Betriebliche Steuern"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_finanzaufwendungen_uebrige
+msgid "Other expenses from financial assets and securities"
+msgstr "Übrige Aufwendungen aus Finanzanlagen und Wertpapieren"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_beteiligungsertraege_uebrige
+msgid "Other income from equity investments"
+msgstr "Übrige Beteiligungserträge"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_wertpapierertraege_uebrige
+msgid "Other income from securities and loans"
+msgstr "Übrige Wertpapier- und Ausleihungserträge"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_zinsaufwendungen_uebrige
+msgid "Other interest and similar expenses"
+msgstr "Übrige Zinsen und ähnliche Aufwendungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_altersversorgung
+msgid "Pension costs"
+msgstr "Aufwendungen für Altersversorgung"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report,name:l10n_at_mis_reports.mis_report_ugb_profit_loss
+msgid "Profit and Loss Statement under UGB (§ 231)"
+msgstr "GuV nach UGB (§ 231)"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_kontrolle
+msgid "Profit and loss accounts outside the classification"
+msgstr "Erfolgskonten außerhalb der Gliederung"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report,description:l10n_at_mis_reports.mis_report_ugb_profit_loss
+msgid "Profit and loss statement using the total cost method and period balances."
+msgstr "Gewinn- und Verlustrechnung nach dem Gesamtkostenverfahren mit Periodensalden."
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_zinsertraege_uebrige
+msgid "Remaining interest and similar income"
+msgstr "Übrige Zinsen und ähnliche Erträge"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_sonstige_aufwendungen_uebrige
+msgid "Remaining other operating expenses"
+msgstr "Übrige sonstige betriebliche Aufwendungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_abschreibungen
+msgid "Total depreciation, amortisation and impairment"
+msgstr "Summe Abschreibungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_finanzaufwendungen
+msgid "Total expenses from financial assets and securities"
+msgstr "Summe Aufwendungen aus Finanzanlagen und Wertpapieren"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_beteiligungsertraege
+msgid "Total income from equity investments"
+msgstr "Summe Erträge aus Beteiligungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_wertpapierertraege
+msgid "Total income from securities and loans"
+msgstr "Summe Erträge aus Wertpapieren und Ausleihungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_zinsaufwendungen
+msgid "Total interest and similar expenses"
+msgstr "Summe Zinsen und ähnliche Aufwendungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_material_gesamt
+msgid "Total materials and purchased services"
+msgstr "Summe Material und bezogene Leistungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_zinsertraege
+msgid "Total other interest and similar income"
+msgstr "Summe sonstige Zinsen und ähnliche Erträge"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_sonstige_aufwendungen
+msgid "Total other operating expenses"
+msgstr "Summe sonstige betriebliche Aufwendungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_sonstige_ertraege
+msgid "Total other operating income"
+msgstr "Summe sonstige betriebliche Erträge"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_sozialaufwand
+msgid "Total social costs"
+msgstr "Summe soziale Aufwendungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_personal
+msgid "Total staff costs"
+msgstr "Summe Personalaufwand"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_umsatz
+msgid "UGB P&L · 1. Revenue"
+msgstr "UGB-GuV · 1. Umsatzerlöse"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_finanzabgang_zuschreibung
+msgid "UGB P&L · 13. Gains on disposals and reversals of impairment of financial assets and current securities"
+msgstr "UGB-GuV · 13. Erträge aus dem Abgang von und der Zuschreibung zu Finanzanlagen und Wertpapieren des Umlaufvermögens"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_ertragsteuern
+msgid "UGB P&L · 18. Taxes on income and profits"
+msgstr "UGB-GuV · 18. Steuern vom Einkommen und vom Ertrag"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_bestand
+msgid "UGB P&L · 2. Changes in inventories of finished goods and work in progress, including unbilled services"
+msgstr "UGB-GuV · 2. Veränderung des Bestands an fertigen und unfertigen Erzeugnissen sowie an noch nicht abrechenbaren Leistungen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_sonstige_steuern
+msgid "UGB P&L · 20. Other taxes outside items 1 to 19"
+msgstr "UGB-GuV · 20. Sonstige Steuern, soweit nicht in Z 1 bis 19 enthalten"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_aufloesung_kapitalruecklagen
+msgid "UGB P&L · 22. Release of capital reserves"
+msgstr "UGB-GuV · 22. Auflösung von Kapitalrücklagen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_aufloesung_gewinnruecklagen
+msgid "UGB P&L · 23. Release of retained earnings reserves"
+msgstr "UGB-GuV · 23. Auflösung von Gewinnrücklagen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_zuweisung_gewinnruecklagen
+msgid "UGB P&L · 24. Allocation to retained earnings reserves"
+msgstr "UGB-GuV · 24. Zuweisung zu Gewinnrücklagen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_eigenleistungen
+msgid "UGB P&L · 3. Other own work capitalised"
+msgstr "UGB-GuV · 3. Andere aktivierte Eigenleistungen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_finanzaufwendungen_verbundene
+msgid "UGB P&L · Expenses from affiliated companies"
+msgstr "UGB-GuV · Aufwendungen aus verbundenen Unternehmen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_beteiligungsertraege_verbundene
+msgid "UGB P&L · Income from equity investments in affiliated companies"
+msgstr "UGB-GuV · Beteiligungserträge aus verbundenen Unternehmen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_wertpapierertraege_verbundene
+msgid "UGB P&L · Income from securities and loans to affiliated companies"
+msgstr "UGB-GuV · Wertpapier- und Ausleihungserträge aus verbundenen Unternehmen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_zinsaufwendungen_verbundene
+msgid "UGB P&L · Interest and similar expenses relating to affiliated companies"
+msgstr "UGB-GuV · Zinsen und ähnliche Aufwendungen betreffend verbundene Unternehmen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_zinsertraege_verbundene
+msgid "UGB P&L · Interest and similar income from affiliated companies"
+msgstr "UGB-GuV · Zinsen und ähnliche Erträge aus verbundenen Unternehmen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_betriebliche_steuern
+msgid "UGB P&L · Operating taxes"
+msgstr "UGB-GuV · Betriebliche Steuern"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_finanzaufwendungen_uebrige
+msgid "UGB P&L · Other expenses from financial assets and securities"
+msgstr "UGB-GuV · Übrige Aufwendungen aus Finanzanlagen und Wertpapieren"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_beteiligungsertraege_uebrige
+msgid "UGB P&L · Other income from equity investments"
+msgstr "UGB-GuV · Übrige Beteiligungserträge"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_wertpapierertraege_uebrige
+msgid "UGB P&L · Other income from securities and loans"
+msgstr "UGB-GuV · Übrige Wertpapier- und Ausleihungserträge"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_zinsaufwendungen_uebrige
+msgid "UGB P&L · Other interest and similar expenses"
+msgstr "UGB-GuV · Übrige Zinsen und ähnliche Aufwendungen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_altersversorgung
+msgid "UGB P&L · Pension costs"
+msgstr "UGB-GuV · Aufwendungen für Altersversorgung"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_zinsertraege_uebrige
+msgid "UGB P&L · Remaining interest and similar income"
+msgstr "UGB-GuV · Übrige Zinsen und ähnliche Erträge"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_sonstige_aufwendungen_uebrige
+msgid "UGB P&L · Remaining other operating expenses"
+msgstr "UGB-GuV · Übrige sonstige betriebliche Aufwendungen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_finanzabschreibungen
+msgid "UGB P&L · Write-downs of financial assets and securities"
+msgstr "UGB-GuV · Abschreibungen auf Finanzanlagen und Wertpapiere"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_material
+msgid "UGB P&L · a) Cost of materials"
+msgstr "UGB-GuV · a) Materialaufwand"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_afa_anlage
+msgid "UGB P&L · a) Depreciation and amortisation of tangible and intangible assets"
+msgstr "UGB-GuV · a) Abschreibungen auf immaterielle Vermögensgegenstände und Sachanlagen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_anlageertraege
+msgid "UGB P&L · a) Gains on disposals and reversals of impairment of non-financial fixed assets"
+msgstr "UGB-GuV · a) Erträge aus dem Abgang von und der Zuschreibung zu Anlagevermögen ohne Finanzanlagen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_loehne_gehaelter
+msgid "UGB P&L · a) Wages and salaries"
+msgstr "UGB-GuV · a) Löhne und Gehälter"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_bezogene_leistungen
+msgid "UGB P&L · b) Cost of purchased services"
+msgstr "UGB-GuV · b) Aufwendungen für bezogene Leistungen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_rueckstellungsaufloesung
+msgid "UGB P&L · b) Income from release of provisions"
+msgstr "UGB-GuV · b) Erträge aus der Auflösung von Rückstellungen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_sozialaufwand_uebrige
+msgid "UGB P&L · b) Social costs excluding pensions"
+msgstr "UGB-GuV · b) Soziale Aufwendungen ohne Altersversorgung"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_afa_umlauf
+msgid "UGB P&L · b) Write-downs of current assets exceeding normal write-downs"
+msgstr "UGB-GuV · b) Abschreibungen auf Umlaufvermögen, soweit sie die üblichen Abschreibungen überschreiten"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_sonstige_ertraege_uebrige
+msgid "UGB P&L · c) Remaining other operating income"
+msgstr "UGB-GuV · c) Übrige sonstige betriebliche Erträge"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_finanzabschreibungen
+msgid "Write-downs of financial assets and securities"
+msgstr "Abschreibungen auf Finanzanlagen und Wertpapiere"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_material
+msgid "a) Cost of materials"
+msgstr "a) Materialaufwand"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_afa_anlage
+msgid "a) Depreciation and amortisation of tangible and intangible assets"
+msgstr "a) Abschreibungen auf immaterielle Vermögensgegenstände und Sachanlagen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_anlageertraege
+msgid "a) Gains on disposals and reversals of impairment of non-financial fixed assets"
+msgstr "a) Erträge aus dem Abgang von und der Zuschreibung zu Anlagevermögen ohne Finanzanlagen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_loehne_gehaelter
+msgid "a) Wages and salaries"
+msgstr "a) Löhne und Gehälter"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_bezogene_leistungen
+msgid "b) Cost of purchased services"
+msgstr "b) Aufwendungen für bezogene Leistungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_rueckstellungsaufloesung
+msgid "b) Income from release of provisions"
+msgstr "b) Erträge aus der Auflösung von Rückstellungen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_sozialaufwand_uebrige
+msgid "b) Social costs excluding pensions"
+msgstr "b) Soziale Aufwendungen ohne Altersversorgung"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_afa_umlauf
+msgid "b) Write-downs of current assets exceeding normal write-downs"
+msgstr "b) Abschreibungen auf Umlaufvermögen, soweit sie die üblichen Abschreibungen überschreiten"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_sonstige_ertraege_uebrige
+msgid "c) Remaining other operating income"
+msgstr "c) Übrige sonstige betriebliche Erträge"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_gewinnvortrag
+msgid "Profit or loss carried forward"
+msgstr "Gewinn-/Verlustvortrag"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_bilanzgewinn
+msgid "Balance sheet profit or loss"
+msgstr "Bilanzgewinn/-verlust"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_loehne
+msgid "UGB P&L · Wages"
+msgstr "UGB-GuV · Löhne"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_loehne
+msgid "Wages"
+msgstr "Löhne"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_gehaelter
+msgid "UGB P&L · Salaries"
+msgstr "UGB-GuV · Gehälter"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_gehaelter
+msgid "Salaries"
+msgstr "Gehälter"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_abfertigungen
+msgid "UGB P&L · Severance and contributions to occupational employee provision funds"
+msgstr "UGB-GuV · Abfertigungen und Beiträge an betriebliche Mitarbeitervorsorgekassen"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_abfertigungen
+msgid "Of which: Severance and contributions to occupational employee provision funds"
+msgstr "Davon Abfertigungen und Beiträge an betriebliche Mitarbeitervorsorgekassen"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_gesetzlicher_sozialaufwand
+msgid "UGB P&L · Statutory social security contributions and payroll levies"
+msgstr "UGB-GuV · Gesetzliche Sozialabgaben und lohnabhängige Pflichtbeiträge"
+
+#. module: l10n_at_mis_reports
+#: model:mis.report.kpi,description:l10n_at_mis_reports.ugb_guv_kpi_gesetzlicher_sozialaufwand
+msgid "Of which: Statutory social security contributions and payroll levies"
+msgstr "Davon Gesetzliche Sozialabgaben und lohnabhängige Pflichtbeiträge"
+
+#. module: l10n_at_mis_reports
+#: model:account.account.tag,name:l10n_at_mis_reports.ugb_profit_loss_tag_gewinnvortrag
+msgid "UGB P&L · Profit or loss carried forward"
+msgstr "UGB-GuV · Gewinn- oder Verlustvortrag"
