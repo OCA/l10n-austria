@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="ugb_profit_loss_tag_umsatz" model="account.account.tag">
+        <field name="name">UGB P&amp;L · 1. Revenue</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_bestand" model="account.account.tag">
+        <field
+            name="name"
+        >UGB P&amp;L · 2. Changes in inventories of finished goods and work in progress, including unbilled services</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_eigenleistungen" model="account.account.tag">
+        <field name="name">UGB P&amp;L · 3. Other own work capitalised</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_anlageertraege" model="account.account.tag">
+        <field
+            name="name"
+        >UGB P&amp;L · a) Gains on disposals and reversals of impairment of non-financial fixed assets</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_rueckstellungsaufloesung"
+        model="account.account.tag"
+    >
+        <field name="name">UGB P&amp;L · b) Income from release of provisions</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_sonstige_ertraege_uebrige"
+        model="account.account.tag"
+    >
+        <field name="name">UGB P&amp;L · c) Remaining other operating income</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_material" model="account.account.tag">
+        <field name="name">UGB P&amp;L · a) Cost of materials</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_bezogene_leistungen" model="account.account.tag">
+        <field name="name">UGB P&amp;L · b) Cost of purchased services</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_loehne_gehaelter" model="account.account.tag">
+        <field name="name">UGB P&amp;L · a) Wages and salaries</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_loehne" model="account.account.tag">
+        <field name="name">UGB P&amp;L · Wages</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_gehaelter" model="account.account.tag">
+        <field name="name">UGB P&amp;L · Salaries</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_abfertigungen" model="account.account.tag">
+        <field
+            name="name"
+        >UGB P&amp;L · Severance and contributions to occupational employee provision funds</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_gesetzlicher_sozialaufwand"
+        model="account.account.tag"
+    >
+        <field
+            name="name"
+        >UGB P&amp;L · Statutory social security contributions and payroll levies</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_sozialaufwand_uebrige" model="account.account.tag">
+        <field name="name">UGB P&amp;L · b) Social costs excluding pensions</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_altersversorgung" model="account.account.tag">
+        <field name="name">UGB P&amp;L · Pension costs</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_afa_anlage" model="account.account.tag">
+        <field
+            name="name"
+        >UGB P&amp;L · a) Depreciation and amortisation of tangible and intangible assets</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_afa_umlauf" model="account.account.tag">
+        <field
+            name="name"
+        >UGB P&amp;L · b) Write-downs of current assets exceeding normal write-downs</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_sonstige_aufwendungen_uebrige"
+        model="account.account.tag"
+    >
+        <field name="name">UGB P&amp;L · Remaining other operating expenses</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_betriebliche_steuern" model="account.account.tag">
+        <field name="name">UGB P&amp;L · Operating taxes</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_beteiligungsertraege_uebrige"
+        model="account.account.tag"
+    >
+        <field name="name">UGB P&amp;L · Other income from equity investments</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_beteiligungsertraege_verbundene"
+        model="account.account.tag"
+    >
+        <field
+            name="name"
+        >UGB P&amp;L · Income from equity investments in affiliated companies</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_wertpapierertraege_uebrige"
+        model="account.account.tag"
+    >
+        <field name="name">UGB P&amp;L · Other income from securities and loans</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_wertpapierertraege_verbundene"
+        model="account.account.tag"
+    >
+        <field
+            name="name"
+        >UGB P&amp;L · Income from securities and loans to affiliated companies</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_zinsertraege_uebrige" model="account.account.tag">
+        <field name="name">UGB P&amp;L · Remaining interest and similar income</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_zinsertraege_verbundene"
+        model="account.account.tag"
+    >
+        <field
+            name="name"
+        >UGB P&amp;L · Interest and similar income from affiliated companies</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_finanzabgang_zuschreibung"
+        model="account.account.tag"
+    >
+        <field
+            name="name"
+        >UGB P&amp;L · 13. Gains on disposals and reversals of impairment of financial assets and current securities</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_finanzaufwendungen_uebrige"
+        model="account.account.tag"
+    >
+        <field
+            name="name"
+        >UGB P&amp;L · Other expenses from financial assets and securities</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_finanzabschreibungen" model="account.account.tag">
+        <field
+            name="name"
+        >UGB P&amp;L · Write-downs of financial assets and securities</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_finanzaufwendungen_verbundene"
+        model="account.account.tag"
+    >
+        <field name="name">UGB P&amp;L · Expenses from affiliated companies</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_zinsaufwendungen_uebrige"
+        model="account.account.tag"
+    >
+        <field name="name">UGB P&amp;L · Other interest and similar expenses</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_zinsaufwendungen_verbundene"
+        model="account.account.tag"
+    >
+        <field
+            name="name"
+        >UGB P&amp;L · Interest and similar expenses relating to affiliated companies</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_ertragsteuern" model="account.account.tag">
+        <field name="name">UGB P&amp;L · 18. Taxes on income and profits</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_sonstige_steuern" model="account.account.tag">
+        <field name="name">UGB P&amp;L · 20. Other taxes outside items 1 to 19</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_aufloesung_kapitalruecklagen"
+        model="account.account.tag"
+    >
+        <field name="name">UGB P&amp;L · 22. Release of capital reserves</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_aufloesung_gewinnruecklagen"
+        model="account.account.tag"
+    >
+        <field
+            name="name"
+        >UGB P&amp;L · 23. Release of retained earnings reserves</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record
+        id="ugb_profit_loss_tag_zuweisung_gewinnruecklagen"
+        model="account.account.tag"
+    >
+        <field
+            name="name"
+        >UGB P&amp;L · 24. Allocation to retained earnings reserves</field>
+        <field name="applicability">accounts</field>
+    </record>
+    <record id="ugb_profit_loss_tag_gewinnvortrag" model="account.account.tag">
+        <field name="name">UGB P&amp;L · Profit or loss carried forward</field>
+        <field name="applicability">accounts</field>
+    </record>
+</odoo>
